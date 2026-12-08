@@ -1,15 +1,15 @@
 /* Reset & base */
 *{margin:0;padding:0;box-sizing:border-box;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 :root{
-  /* Paleta Mamona's Açaí: roxo vibrante + dourado, combinando com as artes da loja */
-  --primary-color:#7C3AED;      /* roxo vibrante */
-  --primary-strong:#5B21B6;
-  --secondary-color:#1E1033;    /* roxo bem escuro, quase preto */
-  --accent-color:#F2C94C;       /* dourado para detalhes/preços */
-  --text-color:#1F1533;         /* roxo-grafite */
-  --light:#FFF8F0;              /* fundo claro quente */
-  --light-2:#F3E8FF;
-  --border-color:#E9DDFB;
+  /* Paleta Mamona's: roxo + cinza, com amarelo do logo nos detalhes */
+  --primary-color:#5B2A86;      /* roxo */
+  --primary-strong:#46206A;
+  --secondary-color:#2E1446;    /* roxo bem escuro */
+  --accent-color:#F2C230;       /* amarelo do logo, para detalhes */
+  --text-color:#2A2530;         /* grafite */
+  --light:#F5F4F7;              /* cinza bem claro */
+  --light-2:#ECEAF0;
+  --border-color:#DCD9E2;
   --success-color:#16a34a;
   --error-color:#e11d48;
 }
@@ -28,7 +28,7 @@ h1,h2,h3{font-family:'Montserrat',sans-serif}
 /* Compensa a altura do header fixo (sticky) ao rolar até uma seção pelo menu.
    No celular o header fica mais alto (2 linhas: logo/menu/carrinho + busca), por
    isso o valor base é maior e é reduzido no desktop, onde o header cabe numa linha só. */
-#inicio,#produtos,#about-section{scroll-margin-top:150px}
+#inicio,#promocoes,#produtos,#about-section{scroll-margin-top:150px}
 
 /* Header */
 header{
@@ -151,14 +151,14 @@ header{
   border:1px solid #eef2f7;
 }
 .product-card:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(2,6,23,.12)}
-.product-img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#f8fafc}
+.product-img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#F7EFE3}
 .product-badge-destaque{
   position:absolute;top:12px;left:12px;z-index:2;
   display:flex;align-items:center;gap:.3rem;
   background:linear-gradient(135deg,var(--primary-color),var(--primary-strong));
   color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.02em;
   padding:.32rem .7rem;border-radius:999px;
-  box-shadow:0 6px 14px rgba(176,141,87,.4);
+  box-shadow:0 6px 14px rgba(91,42,134,.4);
 }
 .product-info{padding:1rem 1rem 1.1rem}
 .product-code{font-size:.7rem;color:#9ca3af;font-weight:600;letter-spacing:.03em;margin-bottom:.2rem;text-transform:uppercase}
@@ -175,7 +175,7 @@ header{
   width:100%;padding:.65rem .75rem;margin-bottom:.8rem;border:1px solid var(--border-color);border-radius:.6rem;
   font-size:.92rem;font-family:inherit;color:var(--text-color);background:#fff;cursor:pointer;
 }
-.product-size-select:focus{border-color:var(--primary-color);box-shadow:0 0 0 3px rgba(176,141,87,.2);outline:none}
+.product-size-select:focus{border-color:var(--primary-color);box-shadow:0 0 0 3px rgba(91,42,134,.2);outline:none}
 
 .product-button{
   width:100%;background:var(--secondary-color);color:#fff;border:1px solid var(--secondary-color);
@@ -247,7 +247,7 @@ header{
 .cart-body{padding:0}
 .cart-step-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;gap:.5rem}
 .cart-step-heading h4{font-size:1.05rem;color:var(--secondary-color)}
-.cart-step-items-count{font-size:.82rem;font-weight:700;color:var(--primary-strong);background:#FAF5EC;padding:.3rem .7rem;border-radius:999px;white-space:nowrap}
+.cart-step-items-count{font-size:.82rem;font-weight:700;color:var(--primary-strong);background:#EFECF4;padding:.3rem .7rem;border-radius:999px;white-space:nowrap}
 .cart-step1-total{display:flex;justify-content:space-between;align-items:center;margin-top:1.2rem;padding-top:1rem;border-top:1px solid var(--border-color);font-size:1.15rem;font-weight:800;color:var(--primary-color)}
 .cart-step-title{font-size:1.05rem;color:var(--secondary-color);margin-bottom:1rem}
 .payment-options-container--etapa{border-top:none;margin-top:0;padding-top:0}
@@ -284,7 +284,7 @@ header{
 .pedido-sucesso p{color:#4b5563;font-size:.95rem;margin-bottom:1.2rem;line-height:1.6}
 .pedido-sucesso-codigo{
   font-family:'Montserrat',sans-serif;font-size:1.6rem;font-weight:800;letter-spacing:.15em;color:var(--primary-color);
-  background:#FAF5EC;border:1px dashed var(--primary-color);border-radius:.7rem;padding:.9rem 1rem;margin-bottom:1.5rem;
+  background:#EFECF4;border:1px dashed var(--primary-color);border-radius:.7rem;padding:.9rem 1rem;margin-bottom:1.5rem;
 }
 #cart-btn-novo-pedido{width:100%}
 
@@ -327,7 +327,7 @@ header{
   transition:border-color .2s, box-shadow .2s;background:#fff;
 }
 .form-group input:focus,.form-group select:focus,.form-group textarea:focus{
-  border-color:var(--primary-color);box-shadow:0 0 0 3px rgba(176,141,87,.2);outline:none
+  border-color:var(--primary-color);box-shadow:0 0 0 3px rgba(91,42,134,.2);outline:none
 }
 .form-group input.error,.form-group textarea.error,.form-group select.error{
   border-color:var(--error-color)!important;box-shadow:0 0 0 3px rgba(225,29,72,.2)!important
@@ -342,7 +342,7 @@ header{
 }
 .payment-option:hover{background:#f8fafc}
 .payment-option input[type="radio"]{width:auto}
-.payment-option.selected{border-color:var(--primary-color);background:#FAF5EC}
+.payment-option.selected{border-color:var(--primary-color);background:#EFECF4}
 .payment-option small{color:#6b7280;font-weight:500}
 
 #troco-container{display:none;margin-top:1rem;padding:1rem;background:#fff;border-radius:.6rem;border:1px solid var(--border-color)}
@@ -351,7 +351,7 @@ header{
   display:flex;align-items:center;gap:.6rem;padding:.75rem;border:1px solid var(--border-color);border-radius:.6rem;
   margin-bottom:1rem;cursor:pointer;background:#fff;font-size:.92rem;font-weight:600;transition:border-color .2s,background .2s;
 }
-.checkbox-option:hover{border-color:var(--primary-color);background:#FAF5EC}
+.checkbox-option:hover{border-color:var(--primary-color);background:#EFECF4}
 .checkbox-option input[type="checkbox"]{width:auto;accent-color:var(--primary-color)}
 .checkbox-option i{color:var(--primary-strong)}
 .delivery-fee-notice{font-size:.85rem;text-align:center;color:#6b7280;background:#fff;padding:.55rem;border-radius:.6rem;margin:1.2rem 0}
@@ -390,7 +390,7 @@ header{
 .view-cart-banner p{margin:0;font-weight:800}
 .view-cart-banner-btn{
   background:var(--primary-color);color:#fff;border:none;padding:.75rem 1.4rem;border-radius:999px;font-weight:800;cursor:pointer;
-  box-shadow:0 8px 20px rgba(176,141,87,.28);transition:transform .15s ease, background .2s ease;
+  box-shadow:0 8px 20px rgba(91,42,134,.28);transition:transform .15s ease, background .2s ease;
 }
 .view-cart-banner-btn:hover{background:var(--primary-strong);transform:translateY(-1px)}
 
@@ -422,7 +422,7 @@ footer{background:var(--secondary-color);color:#fff;text-align:center;padding:2r
 .detail-modal.show{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
 .detail-carousel{position:relative;background:#f8fafc;aspect-ratio:1/1;overflow:hidden;border-radius:16px 16px 0 0}
 .detail-carousel-track{display:flex;height:100%;transition:transform .3s ease}
-.detail-carousel-track img{width:100%;height:100%;object-fit:cover;flex-shrink:0}
+.detail-carousel-track img{width:100%;height:100%;object-fit:contain;flex-shrink:0}
 .detail-carousel-arrow{
   position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.92);border:none;
   width:36px;height:36px;border-radius:50%;cursor:pointer;box-shadow:0 4px 12px rgba(2,6,23,.15);
@@ -452,7 +452,7 @@ footer{background:var(--secondary-color);color:#fff;text-align:center;padding:2r
   width:100%;padding:.65rem .75rem;border:1px solid var(--border-color);border-radius:.6rem;
   font-size:.92rem;font-family:inherit;color:var(--text-color);background:#fff;cursor:pointer;
 }
-.detail-size-select:focus,.detail-incluso-select:focus{border-color:var(--primary-color);box-shadow:0 0 0 3px rgba(176,141,87,.2);outline:none}
+.detail-size-select:focus,.detail-incluso-select:focus{border-color:var(--primary-color);box-shadow:0 0 0 3px rgba(91,42,134,.2);outline:none}
 .detail-checklist{display:flex;flex-direction:column;gap:.4rem;max-height:220px;overflow-y:auto;padding-right:.3rem}
 .detail-checklist-item{
   display:flex;align-items:center;justify-content:space-between;gap:.6rem;
@@ -460,7 +460,7 @@ footer{background:var(--secondary-color);color:#fff;text-align:center;padding:2r
   transition:border-color .15s,background .15s;
 }
 .detail-checklist-item:hover{border-color:var(--primary-color)}
-.detail-checklist-item.selecionado{border-color:var(--primary-color);background:rgba(176,141,87,.08)}
+.detail-checklist-item.selecionado{border-color:var(--primary-color);background:rgba(91,42,134,.08)}
 .detail-checklist-item.desabilitado{opacity:.45;cursor:not-allowed}
 .detail-checklist-item input{accent-color:var(--primary-color);width:16px;height:16px;flex-shrink:0}
 .detail-checklist-item-nome{flex:1;display:flex;align-items:center;gap:.5rem}
@@ -470,7 +470,7 @@ footer{background:var(--secondary-color);color:#fff;text-align:center;padding:2r
 
 /* Responsivo */
 @media (min-width:768px){
-  #inicio,#produtos,#about-section{scroll-margin-top:100px}
+  #inicio,#promocoes,#produtos,#about-section{scroll-margin-top:100px}
   .search-container{order:2;flex-basis:auto;width:auto}
   .header-nav{order:3;flex:0 1 auto;overflow-x:visible}
   .header-nav a{font-size:.88rem;padding:.25rem .1rem}
@@ -489,3 +489,206 @@ footer{background:var(--secondary-color);color:#fff;text-align:center;padding:2r
 /* Esconde a barra "Ver Carrinho" em telas maiores */
 @media (min-width:769px){.view-cart-banner{display:none}}
 
+
+/* ── Carrossel de promoções (abaixo do topo) ─────────────────────────────── */
+.promo-section{width:100%;max-width:1200px;margin:0 auto;padding:1.6rem 1rem .4rem}
+.promo-header{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:.9rem}
+.promo-kicker{display:inline-flex;align-items:center;gap:.4rem;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-color)}
+.promo-titulo{font-family:'Montserrat',sans-serif;font-size:1.6rem;font-weight:800;color:var(--secondary-color);line-height:1.15}
+.promo-arrows{display:none;gap:.5rem}
+.promo-arrow{width:40px;height:40px;border-radius:50%;border:1px solid var(--border-color);background:#fff;color:var(--primary-color);cursor:pointer;transition:.2s}
+.promo-arrow:hover{background:var(--primary-color);color:#fff;border-color:var(--primary-color)}
+.promo-track{
+  display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;
+  padding:.3rem .2rem 1rem;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.promo-track::-webkit-scrollbar{display:none}
+.promo-card{
+  flex:0 0 78%;max-width:330px;scroll-snap-align:center;
+  display:flex;flex-direction:column;padding:0;border:none;cursor:pointer;text-align:left;font-family:inherit;
+  background:#fff;border-radius:18px;overflow:hidden;
+  box-shadow:0 14px 30px rgba(46,20,70,.14);transition:transform .25s,box-shadow .25s;
+  outline:2px solid transparent;outline-offset:2px;
+}
+.promo-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(46,20,70,.2)}
+.promo-card:focus-visible{outline-color:var(--accent-color)}
+.promo-card-arte{width:100%;aspect-ratio:4/5;object-fit:contain;object-position:center;background:#F7EFE3;display:block}
+.promo-card-rodape{
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.8rem 1rem;background:var(--secondary-color);color:#fff;
+}
+.promo-card-nome{font-family:'Montserrat',sans-serif;font-weight:700;font-size:.92rem;line-height:1.25}
+.promo-card-cta{
+  display:inline-flex;align-items:center;gap:.4rem;flex-shrink:0;white-space:nowrap;
+  background:var(--accent-color);color:var(--secondary-color);font-weight:800;font-size:.9rem;
+  padding:.4rem .75rem;border-radius:999px;
+}
+.promo-dots{display:flex;justify-content:center;gap:.45rem}
+.promo-dot{width:8px;height:8px;border-radius:999px;border:none;padding:0;background:var(--border-color);cursor:pointer;transition:.25s}
+.promo-dot.active{width:22px;background:var(--primary-color)}
+@media (min-width:768px){
+  .promo-arrows{display:flex}
+  .promo-card{flex-basis:300px}
+  .promo-titulo{font-size:1.9rem}
+}
+
+/* ── Filtros por categoria (chips) e títulos de grupo ────────────────────── */
+.category-chips{display:flex;gap:.5rem;overflow-x:auto;padding:.2rem .1rem .5rem;scrollbar-width:none;width:100%}
+.category-chips::-webkit-scrollbar{display:none}
+.category-chip{
+  display:inline-flex;align-items:center;gap:.45rem;flex-shrink:0;white-space:nowrap;
+  padding:.55rem 1rem;border-radius:999px;border:1px solid var(--border-color);background:#fff;
+  font-family:inherit;font-size:.88rem;font-weight:600;color:var(--text-color);cursor:pointer;transition:.2s;
+}
+.category-chip i{color:var(--primary-color);font-size:.85rem}
+.category-chip:hover{border-color:var(--primary-color)}
+.category-chip.active{background:var(--primary-color);border-color:var(--primary-color);color:#fff}
+.category-chip.active i{color:var(--accent-color)}
+.products-group-title{
+  grid-column:1/-1;font-family:'Montserrat',sans-serif;font-size:1.25rem;font-weight:800;
+  color:var(--secondary-color);margin:.8rem 0 -.2rem;display:flex;align-items:center;gap:.6rem;
+}
+.products-group-title::after{content:"";flex:1;height:1px;background:var(--border-color)}
+.products-container > .products-group-title:first-child{margin-top:0}
+/* Rodapé do card ocupa a sobra de altura (cards ficam da mesma altura no carrossel) */
+.promo-card-rodape{flex:1}
+
+/* Celular: logo + menu + carrinho na mesma linha — o menu encolhe (e rola de lado se
+   precisar) em vez de empurrar o carrinho pra uma segunda linha */
+@media (max-width:767px){
+  header{padding:.7rem 1rem;gap:.7rem}
+  .header-nav{flex:1 1 0;gap:.8rem}
+  /* o total já aparece na barra fixa "Ver Carrinho" no rodapé do celular */
+  .cart-icon-total{display:none}
+}
+
+/* Logo com imagem própria (Açaí da Bru): mostra o logo inteiro, sem recorte em círculo,
+   e esconde o nome em texto visualmente (continua acessível para leitores de tela) */
+.logo--com-imagem .logo-img{width:auto;height:3.4rem;border-radius:0;border:none;box-shadow:none;object-fit:contain}
+.logo--com-imagem h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (min-width:768px){.logo--com-imagem .logo-img{height:3.8rem}}
+
+/* Entrega: Número e Bairro lado a lado */
+.form-row{display:flex;gap:.8rem}
+.form-group--numero{flex:0 0 32%}
+.form-group--bairro{flex:1;min-width:0}
+.form-opcional{font-weight:500;color:#9ca3af;font-size:.78rem}
+
+/* Complementos: dica de grátis/extra e blocos por copo (combo com 2 açaís) */
+.detail-option-hint{font-size:.78rem;color:#6b7280;margin:-.25rem 0 .55rem}
+.detail-checklist.multi-copos{max-height:none;overflow:visible;padding-right:0;gap:.9rem}
+.copo-bloco{border:1px solid var(--border-color);border-radius:.8rem;padding:.6rem;background:#fff}
+.copo-titulo{display:flex;align-items:center;gap:.45rem;font-family:'Montserrat',sans-serif;font-weight:800;font-size:.9rem;color:var(--secondary-color);margin-bottom:.5rem}
+.copo-titulo i{color:var(--primary-color)}
+.copo-titulo .detail-option-counter{margin-left:auto}
+.copo-bloco .detail-checklist{max-height:200px}
+
+/* Entrega: aviso de taxa + tempo estimado */
+.delivery-fee-notice{line-height:1.7;border:1px dashed var(--border-color)}
+.delivery-fee-notice strong{color:var(--secondary-color)}
+.delivery-fee-notice i{color:var(--primary-color);margin-right:.2rem}
+
+/* Aviso de dados salvos do último pedido (guardados só no celular do cliente) */
+.dados-salvos-aviso{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;font-size:.85rem;color:var(--secondary-color);background:var(--light-2);border-radius:.6rem;padding:.55rem .75rem;margin:-.3rem 0 1rem}
+.dados-salvos-aviso i{color:var(--primary-color)}
+.dados-salvos-limpar{margin-left:auto;background:none;border:none;color:var(--primary-color);font-weight:700;text-decoration:underline;cursor:pointer;font-family:inherit;font-size:.85rem;padding:0}
+
+/* Combo: dentro de cada açaí, subtítulos "Complementos" e "Adicionais do Xº açaí" */
+.copo-titulo{margin-bottom:.3rem}
+.copo-subtitulo{display:flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:700;color:var(--secondary-color);margin:.55rem 0 .4rem}
+.copo-subtitulo span:not(.detail-option-counter){font-weight:500;color:#9ca3af}
+.copo-subtitulo .detail-option-counter{margin-left:auto}
+
+/* ── Avaliações dos clientes (aprovadas no admin) ───────────────────────── */
+.reviews-section{width:100%;max-width:1200px;margin:0 auto;padding:1.2rem 1rem 2rem}
+.reviews-header{margin-bottom:.9rem}
+.reviews-track{display:flex;gap:1rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.3rem .2rem 1rem;scrollbar-width:none}
+.reviews-track::-webkit-scrollbar{display:none}
+.review-card{flex:0 0 78%;max-width:320px;scroll-snap-align:start;margin:0;background:#fff;border:1px solid var(--border-color);border-radius:16px;padding:1rem 1.1rem;box-shadow:0 10px 24px rgba(46,20,70,.08);display:flex;flex-direction:column;gap:.55rem}
+.review-stars{color:var(--accent-color);font-size:1.1rem;letter-spacing:2px}
+.review-stars span{color:#eadfe3}
+.review-card blockquote{margin:0;font-size:.95rem;line-height:1.5;color:var(--text-color)}
+.review-card figcaption{font-size:.85rem;font-weight:700;color:var(--primary-color);margin-top:auto}
+@media (min-width:768px){.review-card{flex-basis:300px}}
+
+/* ===== Selos do produto (Promoção / Novidade / Mais pedido) ===== */
+.product-badge-destaque.selo-novidade,.detail-badge-destaque.selo-novidade,.promo-card-selo.selo-novidade{background:linear-gradient(135deg,#1f8a5b,#14684a);box-shadow:0 6px 14px rgba(20,104,74,.35)}
+.product-badge-destaque.selo-maisPedido,.detail-badge-destaque.selo-maisPedido,.promo-card-selo.selo-maisPedido{background:linear-gradient(135deg,#e8742c,#c2410c);box-shadow:0 6px 14px rgba(194,65,12,.35)}
+.detail-badge-destaque.selo-novidade,.detail-badge-destaque.selo-maisPedido{color:#fff}
+.promo-card{position:relative}
+.promo-card-selo{position:absolute;top:10px;left:10px;z-index:2;display:flex;align-items:center;gap:.3rem;color:#fff;font-size:.72rem;font-weight:700;padding:.3rem .7rem;border-radius:999px;background:linear-gradient(135deg,var(--primary-color),var(--primary-strong))}
+
+/* ===== Celular: 2 produtos por linha (cardápio mais rápido de olhar) ===== */
+@media (max-width:767px){
+  .products-container:not(.category-tiles-view){grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+  .products-container:not(.category-tiles-view) .product-card{border-radius:12px;display:flex;flex-direction:column}
+  .products-container:not(.category-tiles-view) .product-card:hover{transform:none}
+  .products-container:not(.category-tiles-view) .product-info{padding:.6rem .65rem .7rem;display:flex;flex-direction:column;flex:1}
+  .products-container:not(.category-tiles-view) .product-name{font-size:.9rem;line-height:1.25;margin-bottom:.25rem}
+  .products-container:not(.category-tiles-view) .product-description{font-size:.75rem;line-height:1.35;margin-bottom:.5rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .products-container:not(.category-tiles-view) .product-tag{font-size:.65rem;padding:.2rem .5rem;margin-bottom:.4rem;align-self:flex-start}
+  .products-container:not(.category-tiles-view) .product-price{font-size:1rem;margin:auto 0 .5rem}
+  .products-container:not(.category-tiles-view) .product-button{padding:.55rem .5rem;font-size:.85rem;box-shadow:none}
+  .products-container:not(.category-tiles-view) .product-badge-destaque{top:8px;left:8px;font-size:.62rem;padding:.22rem .5rem}
+  .products-group-title{font-size:1.05rem}
+}
+
+/* ===== "Combina com" (sugestão depois de adicionar) ===== */
+.sugestao{position:fixed;left:50%;bottom:84px;transform:translate(-50%,140%);opacity:0;z-index:900;width:min(440px,calc(100% - 24px));
+  background:#fff;border:1px solid var(--border-color);border-radius:14px;box-shadow:0 14px 34px rgba(2,6,23,.22);
+  display:flex;align-items:center;gap:.7rem;padding:.6rem .7rem;transition:transform .3s ease,opacity .3s ease;pointer-events:none}
+.sugestao.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.sugestao img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex-shrink:0}
+.sugestao-texto{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.sugestao-texto small{font-size:.7rem;color:#6b7280;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.sugestao-texto strong{font-size:.92rem;color:var(--text-color);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sugestao-texto span{font-size:.85rem;color:var(--primary-color);font-weight:800}
+.sugestao-add{background:var(--secondary-color);color:#fff;border:0;border-radius:999px;padding:.55rem .9rem;font-weight:700;font-size:.85rem;cursor:pointer;white-space:nowrap;font-family:inherit}
+.sugestao-fechar{background:none;border:0;font-size:1.4rem;color:#9ca3af;cursor:pointer;padding:0 .2rem;line-height:1}
+@media (min-width:769px){.sugestao{bottom:24px}}
+
+/* ===== Celular: destaques dois por vez, lado a lado ===== */
+@media (max-width:767px){
+  .promo-track{gap:.7rem}
+  .promo-card{flex:0 0 calc(50% - .35rem);max-width:none;border-radius:14px;scroll-snap-align:start}
+  .promo-card-rodape{flex-direction:column;align-items:flex-start;gap:.4rem;padding:.55rem .65rem}
+  .promo-card-nome{font-size:.8rem}
+  .promo-card-cta{font-size:.78rem;padding:.3rem .6rem}
+  .promo-card-selo{top:7px;left:7px;font-size:.62rem;padding:.22rem .5rem}
+}
+
+/* ===== Loja fechada (horário de funcionamento) ===== */
+.aviso-fechado{position:relative;display:flex;align-items:center;justify-content:center;gap:.6rem;padding:.7rem 1rem;background:#2E1446;color:#F5F4F7;font-size:.88rem;line-height:1.35;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.aviso-fechado i{color:#F2C230;font-size:1rem}
+.aviso-fechado strong{color:#F3D58E}
+.finish-order-btn.loja-fechada{filter:grayscale(.7);opacity:.75}
+.pedido-sucesso-pix{background:#FFF4DC;border:1px solid #F3D58E;color:#46206A;border-radius:12px;padding:.7rem .9rem;font-size:.85rem;line-height:1.45;margin:.2rem 0 .8rem;text-align:left}
+
+/* ===== Selo Kids (Açaí Kids) ===== */
+.product-badge-destaque.selo-kids,.detail-badge-destaque.selo-kids,.promo-card-selo.selo-kids{background:linear-gradient(135deg,#ff7ab6,#8b5cf6);color:#fff;box-shadow:0 6px 14px rgba(139,92,246,.35)}
+.product-card--kids{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#ff7ab6,#8b5cf6,#38bdf8) border-box}
+.product-card--kids .product-name::after{content:" 🧒"}
+
+/* Aviso "cardápio atualizado" (quando o cliente já tem itens no carrinho) */
+.aviso-cardapio-novo { position: fixed; left: 50%; bottom: 88px; transform: translateX(-50%); z-index: 9999; max-width: calc(100% - 32px); background: #4a1d5c; color: #fff; border: 0; border-radius: 999px; padding: 10px 16px; font: 600 .85rem Inter, sans-serif; box-shadow: 0 6px 18px rgba(0,0,0,.25); cursor: pointer; display: flex; gap: 8px; align-items: center; }
+
+/* Botão "Avaliar no Google" (seção de avaliações) */
+.btn-google-review{display:flex;align-items:center;justify-content:center;gap:.5rem;margin:1rem auto 0;max-width:340px;padding:.8rem 1.1rem;border-radius:999px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;font-weight:700;font-size:.92rem;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.btn-google-review i{color:#4285F4;font-size:1.05rem}
+.btn-google-review:active{transform:scale(.98)}
+
+/* "Só açaí puro" no topo dos complementos de cada açaí */
+.detail-checklist-item.opcao-puro{border-style:dashed;font-weight:600}
+.pedir-atencao{animation:pedirAtencao .5s ease 3;border-color:#d93025 !important;box-shadow:0 0 0 2px rgba(217,48,37,.25)}
+@keyframes pedirAtencao{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+
+/* Celular: todos os produtos em lista, um por linha (foto ao lado do texto).
+   O carrossel de destaques do topo não muda. */
+@media (max-width:767px){
+  .products-container:not(.category-tiles-view){grid-template-columns:1fr}
+  .products-container:not(.category-tiles-view) .product-card{flex-direction:row;align-items:stretch}
+  .products-container:not(.category-tiles-view) .product-img{width:38%;flex:0 0 38%;aspect-ratio:1/1;height:auto;align-self:center}
+  .products-container:not(.category-tiles-view) .product-info{padding:.75rem .85rem .8rem}
+  .products-container:not(.category-tiles-view) .product-name{font-size:1rem}
+  .products-container:not(.category-tiles-view) .product-description{-webkit-line-clamp:3}
+}

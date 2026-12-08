@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Teste da impressora – Mamona's Açaí</title>
+  <!--
+    Página de TESTE (não aparece na loja nem no painel). Serve para descobrir como a
+    impressora térmica da loja (Celark CE-O1501B, 58 mm, Bluetooth) imprime a partir do
+    celular Android, antes de colocar o botão "Imprimir" nos pedidos do painel.
+    Teste 1: app RawBT (Bluetooth comum).  Teste 2: Bluetooth direto do Chrome (só BLE).
+  -->
+  <style>
+    :root { --vinho:#5B2A86; --escuro:#2E1446; --ouro:#F2C230; --borda:#DCD9E2; --ok:#16a34a; --erro:#e11d48; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #F5F4F7; color: #2A2530; padding: 16px; line-height: 1.45; }
+    main { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    h1 { font-size: 1.25rem; color: var(--escuro); }
+    .sub { font-size: .88rem; color: #6b5a63; }
+    .card { background: #fff; border: 1px solid var(--borda); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .card h2 { font-size: 1rem; display: flex; gap: 8px; align-items: center; }
+    .n { background: var(--ouro); color: var(--escuro); width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: .8rem; font-weight: 800; flex-shrink: 0; }
+    ol { padding-left: 20px; font-size: .88rem; display: flex; flex-direction: column; gap: 4px; }
+    button { font: inherit; font-weight: 700; border: 0; border-radius: 10px; padding: 12px 14px; cursor: pointer; background: var(--vinho); color: #fff; }
+    button.claro { background: #f3e9ee; color: var(--escuro); }
+    .botoes { display: flex; flex-direction: column; gap: 8px; }
+    pre { background: #fff; border: 1px dashed #bbb; border-radius: 8px; padding: 10px; font-size: 12px; line-height: 1.3; overflow-x: auto; width: max-content; max-width: 100%; margin: 0 auto; }
+    #log { font-size: .8rem; font-family: ui-monospace, monospace; background: #1a1a1a; color: #ddd; border-radius: 10px; padding: 10px; min-height: 60px; white-space: pre-wrap; }
+    .ok { color: #7ee2a0; } .erro { color: #ff8a9b; }
+    small { color: #6b5a63; }
+    label { font-size: .85rem; display: flex; gap: 8px; align-items: center; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>🖨️ Teste da impressora térmica <small style="font-size:.7rem;color:#5B2A86">— versão 2</small></h1>
+  <p class="sub">Página só para testar. Não mexe na loja, no painel nem nos pedidos. Use no <strong>celular Android</strong> da loja, com o Bluetooth ligado e a impressora ligada e com papel.</p>
+
+  <div class="card">
+    <h2>Como a comanda vai sair (58 mm)</h2>
+    <pre id="previa"></pre>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">1</span> Bluetooth direto <small>(sem app — testado numa impressora Bluetooth de 58 mm ✔)</small></h2>
+    <p class="sub">Funciona só no <strong>Chrome do Android</strong> e só se a impressora tiver "Bluetooth de baixa energia". Se não aparecer na lista ou der erro, tudo bem: usamos o caminho 1.</p>
+    <ol>
+      <li><strong>Desligue e ligue</strong> a impressora antes do primeiro teste (para ela aparecer na lista).</li>
+      <li>Toque em <strong>Procurar a impressora e imprimir</strong> e escolha <strong>CE-O1501B</strong>.</li>
+      <li>Depois, toque em <strong>Imprimir de novo</strong> 2 ou 3 vezes — não precisa escolher de novo.</li>
+    </ol>
+    <div class="botoes">
+      <button onclick="imprimirBluetoothDireto(false)">Procurar a impressora e imprimir</button>
+      <button id="bt-novamente" onclick="imprimirBluetoothDireto(true)" hidden>Imprimir de novo (mesma impressora)</button>
+      <button id="bt-desconectar" class="claro" onclick="desconectarImpressora()" hidden>Desconectar</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2><span class="n">2</span> Teste pelo app RawBT <small>(só se o Bluetooth direto não der certo — precisa instalar o app)</small></h2>
+    <ol>
+      <li>No celular, instale o app <strong>RawBT</strong> (Play Store: "RawBT print service").</li>
+      <li>Abra o RawBT → <strong>Configurações</strong> → Tipo de conexão: <strong>Bluetooth</strong> → escolha a impressora na lista (pareie se pedir; a senha costuma ser <strong>0000</strong> ou <strong>1234</strong>).</li>
+      <li>Ainda no RawBT, em <strong>Configurações → Impressora</strong>, deixe largura do papel <strong>58 mm (32 caracteres)</strong>.</li>
+      <li>Volte para esta página e toque nos botões abaixo, um de cada vez. Anote qual sai certo.</li>
+    </ol>
+    <div class="botoes">
+      <button onclick="imprimirRawbtTexto()">A) Imprimir — texto simples (RawBT cuida dos acentos)</button>
+      <button onclick="imprimirRawbtEscpos(true)">B) Imprimir — modo impressora, com acentos</button>
+      <button class="claro" onclick="imprimirRawbtEscpos(false)">C) Imprimir — modo impressora, sem acentos</button>
+    </div>
+    <small>Se o celular perguntar "Abrir com RawBT?", marque <strong>Sempre</strong>.</small>
+  </div>
+
+  <div class="card">
+    <h2>O que aconteceu</h2>
+    <div id="log">Aguardando o teste…</div>
+    <small>Tire um print desta parte e da comanda impressa e mande para a TF Solutions.</small>
+  </div>
+</main>
+
+<script>
+// ── Comanda de exemplo (32 colunas = papel de 58 mm) ─────────────────────────
+const COLS = 32;
+const linha = (c = "-") => c.repeat(COLS);
+const centro = (t) => { t = String(t); const e = Math.max(0, Math.floor((COLS - t.length) / 2)); return " ".repeat(e) + t; };
+const lado = (a, b) => { a = String(a); b = String(b); const esp = COLS - a.length - b.length; return esp >= 1 ? a + " ".repeat(esp) + b : a + "\n" + " ".repeat(Math.max(0, COLS - b.length)) + b; };
+const quebra = (t, rec = 0) => {
+  const pal = String(t).split(" "), out = []; let at = "";
+  pal.forEach(p => { if ((at + " " + p).trim().length > COLS - rec) { out.push(at); at = p; } else at = (at + " " + p).trim(); });
+  if (at) out.push(at);
+  return out.map(l => " ".repeat(rec) + l).join("\n");
+};
+const agora = new Date();
+const COMANDA = [
+  centro("MAMONA'S ACAI"),
+  centro("*** TESTE 2 - VERSAO NOVA ***"),
+  centro("Nº 1 · #TF2B7"),
+  centro(agora.toLocaleDateString("pt-BR") + " " + agora.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" })),
+  linha("="),
+  "2x Combo Casal",
+  quebra("1º açaí (400ml): Morango, Leite em pó, Granola", 3),
+  quebra("2º açaí (400ml): Paçoca, Ovomaltine, Banana (+ Nutella)", 3),
+  lado("", "R$ 75,80"),
+  "1x Sorvete 1 Litro",
+  quebra("Sabor: Flocos", 3),
+  lado("", "R$ 17,90"),
+  "1x Coca-Cola 2L",
+  lado("", "R$ 14,00"),
+  linha("-"),
+  lado("Subtotal", "R$ 107,70"),
+  lado("Entrega (Rua 37)", "Grátis"),
+  lado("TOTAL", "R$ 107,70"),
+  linha("-"),
+  "Pagamento: Dinheiro",
+  "Troco para: R$ 120,00",
+  "Cliente: Teste",
+  "Fone: (51) 99761-9270",
+  quebra("Entrega: Rua 37, 100 - Cachoeirinha"),
+  quebra("Obs: caprichar no morango!"),
+  linha("="),
+  centro("FIM DO TESTE 2 - saiu tudo?"),
+  "", "", "",
+].join("\n");
+document.getElementById("previa").textContent = COMANDA;
+
+// ── Registro do teste ────────────────────────────────────────────────────────
+const logEl = document.getElementById("log");
+const log = (msg, cls = "") => {
+  if (logEl.textContent === "Aguardando o teste…") logEl.textContent = "";
+  const s = document.createElement("div"); if (cls) s.className = cls;
+  s.textContent = `[${new Date().toLocaleTimeString("pt-BR")}] ${msg}`; logEl.appendChild(s);
+};
+log(`Navegador: ${navigator.userAgent.includes("Android") ? "Android" : "não é Android (o teste é para o celular Android)"} · Bluetooth direto: ${"bluetooth" in navigator ? "disponível" : "não disponível neste navegador"}`);
+
+// ── Texto → bytes da impressora (página de código 860, português) ────────────
+const CP860 = { "á":0xA0,"à":0x85,"â":0x83,"ã":0x84,"é":0x82,"ê":0x88,"í":0xA1,"ó":0xA2,"ô":0x93,"õ":0x94,"ú":0xA3,"ü":0x81,"ç":0x87,
+  "Á":0x86,"À":0x91,"Â":0x8F,"Ã":0x8E,"É":0x90,"Ê":0x89,"Í":0x8B,"Ó":0x9F,"Ô":0x8C,"Õ":0x99,"Ú":0x96,"Ç":0x80,"º":0xA7,"ª":0xA6 };
+const semAcento = (t) => t.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/º/g, "o").replace(/ª/g, "a");
+function bytesEscpos(texto, comAcentos) {
+  const out = [0x1B, 0x40]; // inicia a impressora
+  if (comAcentos) out.push(0x1B, 0x74, 0x03); // tabela de caracteres 860 (português)
+  const t = comAcentos ? texto : semAcento(texto);
+  for (const ch of t) {
+    if (ch === "\n") out.push(0x0A);
+    else if (CP860[ch] !== undefined && comAcentos) out.push(CP860[ch]);
+    else { const c = ch.charCodeAt(0); out.push(c < 128 ? c : 0x3F); }
+  }
+  out.push(0x0A, 0x0A, 0x0A, 0x1D, 0x56, 0x42, 0x00); // avança o papel (+ corte, se tiver)
+  return new Uint8Array(out);
+}
+const base64 = (bytes) => { let s = ""; bytes.forEach(b => s += String.fromCharCode(b)); return btoa(s); };
+
+// ── Teste 1: RawBT ───────────────────────────────────────────────────────────
+const SUFIXO_RAWBT = "#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;";
+function abrirRawbt(url, rotulo) {
+  log(`${rotulo}: chamando o RawBT…`);
+  try { window.location.href = url; }
+  catch (e) { log(`${rotulo}: erro — ${e.message}`, "erro"); return; }
+  setTimeout(() => log(`${rotulo}: se nada aconteceu, confira se o RawBT está instalado e com a impressora escolhida.`), 2500);
+}
+function imprimirRawbtTexto() {
+  abrirRawbt("intent:" + encodeURIComponent(COMANDA) + SUFIXO_RAWBT, "A) Texto simples");
+}
+function imprimirRawbtEscpos(comAcentos) {
+  const b64 = base64(bytesEscpos(COMANDA, comAcentos));
+  abrirRawbt("intent:base64," + b64 + SUFIXO_RAWBT, comAcentos ? "B) Modo impressora com acentos" : "C) Modo impressora sem acentos");
+}
+
+// ── Teste 2: Bluetooth direto (Web Bluetooth, só BLE) ────────────────────────
+// A impressora fica CONECTADA depois da 1ª vez: as próximas impressões usam a mesma
+// conexão (sem abrir a lista de novo). Os dados vão em pedaços pequenos (20 bytes),
+// esperando a impressora confirmar cada um — assim a comanda sai inteira.
+const SERVICOS = [
+  "000018f0-0000-1000-8000-00805f9b34fb", "0000ff00-0000-1000-8000-00805f9b34fb",
+  "0000fee7-0000-1000-8000-00805f9b34fb", "49535343-fe7d-4ae5-8fa9-9fafd205e455",
+  "e7810a71-73ae-499d-8c15-faa9aef0c3f2",
+];
+let impDev = null, impCarac = null;
+const pausa = (ms) => new Promise(r => setTimeout(r, ms));
+function mostrarBotoesConectado(on) {
+  document.getElementById("bt-novamente").hidden = !on;
+  document.getElementById("bt-desconectar").hidden = !on;
+}
+async function acharCanal(srv) {
+  for (const uuid of SERVICOS) {
+    try {
+      const s = await srv.getPrimaryService(uuid);
+      for (const c of await s.getCharacteristics()) if (c.properties.write || c.properties.writeWithoutResponse) return c;
+    } catch (e) { /* serviço não existe nesta impressora */ }
+  }
+  return null;
+}
+async function conectar(dev) {
+  if (!dev.gatt.connected) { log(`Conectando em "${dev.name || "impressora"}"…`); await dev.gatt.connect(); }
+  impCarac = await acharCanal(dev.gatt);
+  if (!impCarac) throw new Error("a impressora não tem canal de impressão por aqui");
+  impDev = dev;
+  dev.addEventListener("gattserverdisconnected", () => { log("A impressora desconectou (desligou ou ficou longe). Toque em \"Imprimir de novo\" que ela reconecta."); }, { once: true });
+  mostrarBotoesConectado(true);
+}
+async function enviarBytes(dados) {
+  const comResposta = impCarac.properties.write;
+  for (let i = 0; i < dados.length; i += 20) {
+    const parte = dados.slice(i, i + 20);
+    if (comResposta) await impCarac.writeValueWithResponse(parte);
+    else { await impCarac.writeValueWithoutResponse(parte); await pausa(25); }
+  }
+}
+async function imprimirBluetoothDireto(novamente) {
+  if (!("bluetooth" in navigator)) { log("Bluetooth direto: este navegador não permite. Use o Chrome no Android.", "erro"); return; }
+  try {
+    if (novamente && impDev) {
+      await conectar(impDev);
+    } else {
+      // Já autorizada antes? Tenta reconectar sem abrir a lista
+      let dev = null;
+      if (navigator.bluetooth.getDevices) {
+        try { dev = (await navigator.bluetooth.getDevices()).find(d => /CE-|printer|impress|MPT|PT-|RPP/i.test(d.name || "")) || null; } catch (e) { dev = null; }
+      }
+      if (!dev) {
+        log("Escolha a impressora na lista que vai abrir…");
+        dev = await navigator.bluetooth.requestDevice({ acceptAllDevices: true, optionalServices: SERVICOS });
+      }
+      await conectar(dev);
+      log(`Conectada: "${dev.name || "impressora"}".`, "ok");
+    }
+    log("Imprimindo… (a comanda inteira leva alguns segundos)");
+    const t0 = Date.now();
+    await enviarBytes(bytesEscpos(COMANDA, true));
+    log(`Enviado por completo em ${((Date.now() - t0) / 1000).toFixed(1)}s! Saiu inteira, até "Obrigado pela preferência"?`, "ok");
+  } catch (e) {
+    if (e.name === "NotFoundError") log("Nenhuma impressora escolhida. Se ela não aparece na lista: DESLIGUE e LIGUE a impressora e tente de novo.", "erro");
+    else log(`Bluetooth direto: ${e.message}. Desligue e ligue a impressora e tente de novo.`, "erro");
+  }
+}
+function desconectarImpressora() {
+  try { impDev?.gatt?.disconnect(); } catch (e) {}
+  impDev = null; impCarac = null; mostrarBotoesConectado(false);
+  log("Desconectada.");
+}
+</script>
+</body>
+</html>

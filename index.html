@@ -13,14 +13,29 @@
     <!-- Ícones -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Estilos -->
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=20261120b" />
     <title>Mamona's Açaí</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <!-- Prévia do link ao compartilhar (WhatsApp, Instagram, Facebook). Se o site mudar de
+         endereço (domínio próprio), troque o URL abaixo nas linhas og:url e og:image. -->
+    <meta name="description" content="Mamona's Açaí: monte seu açaí do seu jeito e peça pelo WhatsApp. Promoções da semana e delivery.">
+    <meta name="theme-color" content="#5B2A86">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:site_name" content="Mamona's Açaí">
+    <meta property="og:title" content="Mamona's Açaí — O açaí mais doido do Brasil!">
+    <meta property="og:description" content="Açaí, crepe no copo, sorvete e milkshake. Monte do seu jeito e peça em poucos cliques pelo WhatsApp.">
+    <meta property="og:url" content="https://mamonasacai.tfsolutions.com.br/">
+    <meta property="og:image" content="https://mamonasacai.tfsolutions.com.br/assets/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
 
 <body>
     <header>
-        <div class="logo">
-            <img class="logo-img" id="logo-img" src="" alt="" hidden>
+        <div class="logo logo--com-imagem">
+            <img class="logo-img" id="logo-img" src="assets/logo.jpg" alt="Mamona's Açaí">
             <h1>Mamona's Açaí</h1>
         </div>
 
@@ -30,8 +45,8 @@
         </div>
 
         <nav class="header-nav" aria-label="Navegação da página">
-            <a href="#inicio">Início</a>
-            <a href="#produtos">Produtos</a>
+            <a href="#promocoes">Destaques</a>
+            <a href="#produtos">Cardápio</a>
             <a href="#about-section" id="nav-sobre-link" hidden>Sobre</a>
         </nav>
 
@@ -47,18 +62,46 @@
     <section class="hero-section" id="inicio">
         <div class="hero-content">
             <!-- Preenchido pelo script.js com base em configuracoes/geral (heroTag/heroTitulo/heroSubtitulo) -->
-            <span class="hero-tag">Sabor de verdade</span>
-            <h2>Açaí, crepes e muito mais</h2>
-            <p>Monte do seu jeito e peça em poucos cliques</p>
+            <span class="hero-tag">Açaí tem amor em cada colher</span>
+            <h2>Mais que açaí, é sobre momentos doces e especiais</h2>
+            <p>Do seu jeito, do seu gosto — peça em poucos cliques</p>
         </div>
     </section>
 
+    <!-- Carrossel de promoções: montado pelo script.js com os produtos marcados como "destaque"
+         (usa a arte da promoção — campo "banner" ou a 1ª foto da galeria). Some se não houver promoção. -->
+    <section class="promo-section" id="promocoes" hidden aria-label="Destaques: novidades e promoções">
+        <div class="promo-header">
+            <div>
+                <span class="promo-kicker" id="promo-kicker"><i class="fa-solid fa-fire" aria-hidden="true"></i> Só por tempo limitado</span>
+                <h2 class="promo-titulo">Destaques do Mamona's</h2>
+            </div>
+            <div class="promo-arrows">
+                <button class="promo-arrow" id="promo-prev" type="button" aria-label="Destaque anterior"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+                <button class="promo-arrow" id="promo-next" type="button" aria-label="Próximo destaque"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            </div>
+        </div>
+        <div class="promo-track" id="promo-track"></div>
+        <div class="promo-dots" id="promo-dots"></div>
+    </section>
+
     <main class="products" id="produtos">
-        <!-- Preenchido pelo script.js: título da categoria + botão de voltar, só visível
-             quando o cliente já escolheu uma categoria (não aparece na tela de categorias) -->
+        <!-- Preenchido pelo script.js: chips de filtro por categoria ("Todos" + categorias) -->
         <div class="products-heading" id="products-heading" hidden></div>
         <div class="products-container"><!-- cards ou categorias gerados pelo script --></div>
     </main>
+
+    <!-- Sugestão "combina com" (aparece depois de adicionar um produto ao carrinho) -->
+    <div class="sugestao" id="sugestao" role="status" aria-live="polite"></div>
+
+    <!-- Avaliações aprovadas pela dona no admin (coleção "avaliacoes", aprovada == true). Some se não houver. -->
+    <section class="reviews-section" id="avaliacoes" hidden aria-label="Avaliações de clientes">
+        <div class="reviews-header">
+            <span class="promo-kicker"><i class="fa-solid fa-heart" aria-hidden="true"></i> Quem prova, aprova</span>
+            <h2 class="promo-titulo">O que nossos clientes dizem</h2>
+        </div>
+        <div class="reviews-track" id="reviews-track"></div>
+    </section>
 
     <!-- Preenchido pelo script.js com base em configuracoes/geral (sobreFoto/sobreNome/sobreTexto/sobreLink) -->
     <section class="about-section" id="about-section" hidden>
@@ -114,9 +157,15 @@
             <!-- ETAPA 2: entrega ou retirada -->
             <section class="cart-step" id="cart-step-2" data-step="2" hidden>
                 <h4 class="cart-step-title">Como você quer receber?</h4>
+                <!-- Aparece quando o site preenche os campos com os dados salvos do último pedido -->
+                <p class="dados-salvos-aviso" id="dados-salvos-aviso" hidden>
+                    <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+                    <span>Preenchemos com os dados do seu último pedido.</span>
+                    <button type="button" class="dados-salvos-limpar" id="dados-salvos-limpar">Não sou eu</button>
+                </p>
                 <div class="options-toggle" role="tablist">
                     <button class="delivery-btn active" data-option="delivery" role="tab" aria-selected="true">
-                        <i class="fa-solid fa-motorcycle" aria-hidden="true"></i> Entrega (Moto)
+                        <i class="fa-solid fa-motorcycle" aria-hidden="true"></i> Entrega
                     </button>
                     <button class="delivery-btn" data-option="pickup" role="tab" aria-selected="false">
                         <i class="fa-solid fa-store" aria-hidden="true"></i> Retirada
@@ -125,18 +174,36 @@
 
                 <div id="delivery-form-container">
                     <div class="form-group">
-                        <label for="delivery-cep">CEP</label>
-                        <input type="text" id="delivery-cep" placeholder="00000-000" maxlength="9" required>
+                        <label for="delivery-cep">CEP <small class="form-opcional">(opcional — preenche rua e bairro)</small></label>
+                        <input type="text" id="delivery-cep" placeholder="00000-000" maxlength="9" inputmode="numeric" autocomplete="postal-code">
                     </div>
 
                     <div class="form-group">
                         <label for="delivery-address">Endereço</label>
-                        <textarea id="delivery-address" placeholder="Lote, Quadra, Número" required></textarea>
+                        <input type="text" id="delivery-address" placeholder="Rua / Avenida" maxlength="120" autocomplete="address-line1" required>
                     </div>
 
-                    <div class="delivery-fee-notice">
-                        Entrega feita por motoboy/app (ex: Uber Moto). A taxa é combinada com você pelo WhatsApp após o pedido.
+                    <div class="form-row">
+                        <div class="form-group form-group--numero">
+                            <label for="delivery-numero">Número</label>
+                            <input type="text" id="delivery-numero" placeholder="123" maxlength="8" inputmode="numeric" required>
+                        </div>
+                        <div class="form-group form-group--bairro">
+                            <label for="delivery-bairro">Bairro</label>
+                            <!-- Opções montadas pelo script.js a partir de configuracoes/geral.taxasEntrega -->
+                            <select id="delivery-bairro" required>
+                                <option value="" disabled selected>Selecione</option>
+                            </select>
+                        </div>
                     </div>
+
+                    <div class="form-group" id="delivery-bairro-outro-group" hidden>
+                        <label for="delivery-bairro-outro">Qual o seu bairro?</label>
+                        <input type="text" id="delivery-bairro-outro" placeholder="Digite o bairro" maxlength="60">
+                    </div>
+
+                    <!-- Preenchido pelo script.js: taxa do bairro escolhido + tempo estimado de entrega -->
+                    <div class="delivery-fee-notice" id="delivery-fee-notice"></div>
                 </div>
 
                 <div id="pickup-form-container" style="display: none;">
@@ -192,14 +259,9 @@
                     </div>
                 </div>
 
-                <label class="checkbox-option">
-                    <input type="checkbox" id="talher-checkbox">
-                    <i class="fa-solid fa-utensils" aria-hidden="true"></i> Precisa de colher/canudo descartável?
-                </label>
-
                 <div class="form-group">
                     <label for="observacoes-input">Observações do pedido (opcional)</label>
-                    <textarea id="observacoes-input" rows="2" placeholder="Ex: sem granola, pouco leite condensado, embalagens separadas..."></textarea>
+                    <textarea id="observacoes-input" rows="2" placeholder="Ex: sem granola, pouco leite condensado, no combo: copo 1 com..."></textarea>
                 </div>
 
                 <div class="coupon-container">
@@ -219,8 +281,12 @@
                 </div>
                 <div class="form-group">
                     <label for="identificacao-telefone">Telefone (WhatsApp)</label>
-                    <input type="tel" id="identificacao-telefone" placeholder="(XX) XXXXX-XXXX" maxlength="15" required>
+                    <input type="tel" id="identificacao-telefone" placeholder="(51) 99999-9999" maxlength="15" inputmode="numeric" autocomplete="tel-national" required>
                 </div>
+                <label class="checkbox-option">
+                    <input type="checkbox" id="salvar-dados-checkbox" checked>
+                    <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i> Lembrar meus dados neste celular para o próximo pedido
+                </label>
             </section>
 
             <!-- ETAPA 5: resumo do pedido -->
@@ -234,6 +300,9 @@
 
                 <div class="cart-summary">
                     <div class="summary-line"><span>Subtotal</span><span id="cart-subtotal">R$ 0,00</span></div>
+                    <div class="summary-line delivery-fee-line" style="display: none;">
+                        <span>Taxa de entrega</span><span id="cart-delivery-fee">R$ 0,00</span>
+                    </div>
                     <div class="summary-line discount-line" style="display: none;">
                         <span>Desconto</span><span id="cart-discount">- R$ 0,00</span>
                     </div>
@@ -246,8 +315,9 @@
                 <div class="pedido-sucesso">
                     <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
                     <h4>Pedido enviado!</h4>
-                    <p>Confirme o envio na conversa do WhatsApp que abrimos. Guarde o código abaixo — é com ele que você (ou a loja) localiza o seu pedido:</p>
-                    <div class="pedido-sucesso-codigo" id="pedido-sucesso-codigo">AA000000</div>
+                    <p>Confirme o envio na conversa do WhatsApp que abrimos. Este é o código do seu pedido — use ele se precisar falar com a gente sobre o pedido:</p>
+                    <div class="pedido-sucesso-codigo" id="pedido-sucesso-codigo">#AB12C</div>
+                    <p class="pedido-sucesso-pix" id="pedido-sucesso-pix" hidden>💳 <strong>Pagamento por PIX:</strong> assim que confirmarmos seu pedido, mandamos o PIX com o valor certinho no WhatsApp. Não precisa pagar antes 😉</p>
                     <button class="cart-nav-avancar" id="cart-btn-novo-pedido" type="button">Fazer novo pedido</button>
                 </div>
             </section>
@@ -269,7 +339,7 @@
     </div>
 
     <footer>
-        <p>2026 - PG Semi Joias. Todos os direitos reservados</p>
+        <p>2026 - Mamona's Açaí. Todos os direitos reservados</p>
         <p class="footer-credit">Site desenvolvido por <a href="#" id="footer-credit-link" target="_blank" rel="noopener">TF Solutions</a></p>
     </footer>
 
@@ -299,7 +369,8 @@
                 <select class="detail-incluso-select" id="detail-incluso-select" aria-label="Escolha uma opção"></select>
             </div>
             <div class="detail-option-group" id="detail-complementos-group" hidden>
-                <label class="detail-option-label">Complementos grátis <span id="detail-complementos-contador" class="detail-option-counter"></span></label>
+                <label class="detail-option-label"><span id="detail-complementos-titulo">Complementos</span> <span id="detail-complementos-contador" class="detail-option-counter"></span></label>
+                <p class="detail-option-hint" id="detail-complementos-dica"></p>
                 <div class="detail-checklist" id="detail-complementos-lista"></div>
             </div>
             <div class="detail-option-group" id="detail-adicionais-group" hidden>
@@ -313,7 +384,7 @@
 
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-    <script src="./script.js"></script>
+    <script src="./script.js?v=20261204a"></script>
 </body>
 
 </html>

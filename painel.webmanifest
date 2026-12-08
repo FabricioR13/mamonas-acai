@@ -1,0 +1,16 @@
+{
+  "name": "Mamona's Açaí — Painel",
+  "short_name": "Mamona's Painel",
+  "description": "Pedidos, estoque e vendas do Mamona's Açaí",
+  "lang": "pt-BR",
+  "start_url": "./admin.html?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#2E1446",
+  "theme_color": "#2E1446",
+  "icons": [
+    { "src": "assets/app-icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/app-icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

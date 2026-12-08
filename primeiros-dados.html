@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Primeiros dados – Mamona's Açaí</title>
+  <!--
+    Cadastra o cardápio inicial do Mamona's no Firebase NOVO (rodar uma vez).
+    Pula o que já existe (não apaga nem sobrescreve o que o dono já mudou no painel).
+    DEPOIS DE USAR, APAGAR ESTA PÁGINA DO SITE.
+  -->
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, 'Segoe UI', sans-serif; background: #1a0f26; color: #eee; display: flex; flex-direction: column; align-items: center; min-height: 100vh; padding: 28px 18px; }
+    h1 { font-size: 1.35rem; margin-bottom: 8px; color: #F2C230; text-align: center; }
+    p { font-size: .9rem; color: #c9c3d3; margin-bottom: 14px; text-align: center; max-width: 520px; line-height: 1.5; }
+    .alerta { color: #ffb4b4; font-weight: 700; }
+    #login-box { width: 100%; max-width: 340px; margin: 6px 0 14px; display: flex; flex-direction: column; gap: 10px; }
+    #login-box input { padding: 12px; background: #2a1d3a; border: 1px solid #4a3a5e; border-radius: 8px; color: #eee; font-size: 1rem; }
+    #btn { padding: 14px 30px; background: #F2C230; color: #2E1446; font-size: 1rem; font-weight: 800; border: none; border-radius: 10px; cursor: pointer; }
+    #btn:disabled { opacity: .45; cursor: not-allowed; }
+    #log { margin-top: 20px; width: 100%; max-width: 560px; background: #120a1c; border: 1px solid #3a2c4c; border-radius: 8px; padding: 14px; font-size: .8rem; font-family: ui-monospace, monospace; max-height: 380px; overflow-y: auto; }
+    .ok { color: #7bd88f; } .err { color: #ff8a8a; } .info { color: #a9c7ff; } .pulo { color: #c9c3d3; }
+  </style>
+</head>
+<body>
+
+<h1>Primeiros dados – Mamona's Açaí</h1>
+<p>Cadastra o cardápio (açaí Polpa Norte e Premium, crepes, sorvete e milkshake), as categorias, os complementos e adicionais, o horário e a entrega no Firebase do Mamona's.</p>
+<p>Entre com o e-mail e a senha de um admin (o e-mail precisa estar na coleção <code>admins</code>). O que já existir no banco é pulado, nada é apagado.</p>
+<p class="alerta">Depois de usar, apague esta página do site.</p>
+
+<div id="login-box">
+  <input type="email" id="email" placeholder="E-mail do admin" autocomplete="username">
+  <input type="password" id="senha" placeholder="Senha" autocomplete="current-password">
+</div>
+<button id="btn">Entrar e cadastrar</button>
+<div id="log"><span class="info">Aguardando…</span></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  // Projeto Firebase do Mamona's Açaí (criado na conta Google do cliente).
+  // ATENÇÃO: não usar "mamonas-acai" (é da Olimpo) nem "acai-da-bru" (é da Bruna).
+  apiKey: "PREENCHER",
+  authDomain: "PREENCHER.firebaseapp.com",
+  projectId: "PREENCHER",
+  storageBucket: "PREENCHER.firebasestorage.app",
+  messagingSenderId: "PREENCHER",
+  appId: "PREENCHER"
+};
+
+// ── LISTAS DA LOJA (aba Ingredientes do painel) ─────────────────────────────
+// Cardápio de dez/2026 (artes do Mamona's). "Banana" aparecia duas vezes na arte: fica uma só.
+const COMPLEMENTOS = [
+  "Leite condensado", "Leite em pó", "Calda de morango", "Calda de chocolate", "Calda Fini",
+  "Coco ralado", "Banana", "Manga", "Abacaxi",
+  "Paçoca", "Amendoim triturado", "Granola", "Aveia", "Chocoball", "Goma",
+];
+const ADICIONAIS = [
+  { nome: "Kiwi", preco: 3.50 }, { nome: "Oreo", preco: 2.50 }, { nome: "Confetes", preco: 2.50 },
+  { nome: "Stikadinho", preco: 3.50 }, { nome: "Ovomaltine", preco: 3.50 }, { nome: "Prestígio", preco: 4.00 },
+  { nome: "Gota de chocolate", preco: 2.00 }, { nome: "Batom preto", preco: 3.00 }, { nome: "Batom branco", preco: 3.00 },
+  { nome: "Creme de avelã", preco: 4.50 }, { nome: "Creme Ninho", preco: 4.50 }, { nome: "Creme de morango", preco: 4.50 },
+  { nome: "Creme de chocolate ao leite", preco: 4.50 }, { nome: "Creme de chocolate branco", preco: 4.50 },
+  { nome: "Creme de cookies", preco: 4.50 }, { nome: "Nutella", preco: 7.00 },
+];
+// Adicionais dos crepes têm preços próprios (arte do crepe)
+const ADICIONAIS_CREPE = [
+  { nome: "Nutella", preco: 4.00 }, { nome: "Creme Ninho", preco: 2.50 }, { nome: "Creme de avelã", preco: 2.50 },
+  { nome: "Creme de chocolate branco", preco: 2.50 }, { nome: "Creme de chocolate preto", preco: 2.50 },
+  { nome: "Creme de morango", preco: 2.50 }, { nome: "Creme de cookies", preco: 2.50 },
+];
+const RECHEIOS_DOCES = ["Chocolate ao leite", "Laka", "Batom preto", "Batom branco", "Sonho de Valsa", "Ouro Branco", "Prestígio", "Kit Kat", "Stikadinho", "Confetes", "Gota de chocolate"];
+
+// Tamanho com "linha": o site agrupa por linha (Polpa Norte / Premium) na escolha do tamanho
+const tam = (linha, rotulo, preco, gratis) => ({ nome: `${linha} · ${rotulo}`, rotulo, linha, preco, complementosGratis: gratis });
+
+const produtos = [
+  {
+    id: 1, nome: "Açaí no Copo", categoria: "acai", ordem: 1,
+    tamanhos: [
+      tam("Polpa Norte", "Kids 250ml", 13.00, 3), tam("Polpa Norte", "330ml", 15.50, 3), tam("Polpa Norte", "440ml", 17.50, 3),
+      tam("Polpa Norte", "550ml", 20.50, 4), tam("Polpa Norte", "700ml", 26.00, 4), tam("Polpa Norte", "1L", 42.00, 5),
+      tam("Premium", "Kids 250ml", 10.00, 3), tam("Premium", "330ml", 13.00, 3), tam("Premium", "440ml", 16.00, 3),
+      tam("Premium", "550ml", 18.50, 4), tam("Premium", "700ml", 23.00, 4), tam("Premium", "1L", 38.00, 5),
+    ],
+    opcaoInclusa: null,
+    complementosLista: COMPLEMENTOS, usaComplementosLoja: true,
+    adicionaisPagos: ADICIONAIS, usaAdicionaisLoja: true,
+    imagem: "assets/ilustra-acai.jpg",
+    descricao: "Escolha a linha (Polpa Norte ou Premium) e o tamanho, os complementos grátis e os adicionais que quiser. Monte do seu jeito!",
+  },
+  {
+    id: 2, nome: "Crepe no Copo", categoria: "crepes", ordem: 2,
+    tamanhos: [ { nome: "Duplo", preco: 18.00, complementosGratis: 2 }, { nome: "Triplo", preco: 22.00, complementosGratis: 3 } ],
+    opcaoInclusa: { label: "Creme incluso no copo", opcoes: ["Avelã", "Ninho", "Morango", "Chocolate branco", "Chocolate ao leite", "Cookies"] },
+    rotuloComplementos: "Recheios",
+    complementosLista: RECHEIOS_DOCES,
+    adicionaisPagos: [ { nome: "Nutella", preco: 4.00 } ],
+    imagem: "assets/ilustra-crepe-copo.jpg",
+    descricao: "Crepe no copo com creme incluso. Escolha o tamanho, o creme e os recheios.",
+  },
+  {
+    id: 3, nome: "Crepe Salgado", categoria: "crepes", ordem: 3,
+    tamanhos: [ { nome: "Duplo", preco: 20.00, complementosGratis: 0 }, { nome: "Triplo", preco: 24.00, complementosGratis: 0 } ],
+    opcaoInclusa: { label: "Sabor", opcoes: ["Frango", "Frango com requeijão", "Frango com queijo", "4 queijos", "Presunto e queijo", "Calabresa com queijo", "Calabresa", "Bacon com queijo", "Bacon", "Pizza (queijo, tomate e orégano)"] },
+    complementosLista: [], adicionaisPagos: [],
+    imagem: "assets/ilustra-crepe-salgado.jpg",
+    descricao: "Escolha o tamanho e o sabor.",
+  },
+  {
+    id: 4, nome: "Crepe Doce", categoria: "crepes", ordem: 4,
+    // Preço não aparece na arte do crepe doce: usado o mesmo do salgado (CONFIRMAR com o Alef)
+    tamanhos: [ { nome: "Duplo", preco: 20.00, complementosGratis: 0 }, { nome: "Triplo", preco: 24.00, complementosGratis: 0 } ],
+    opcaoInclusa: { label: "Sabor", opcoes: ["Batom preto", "Batom branco", "Stikadinho", "Sonho de Valsa", "Ouro Branco", "Kit Kat", "Chocolate preto ao leite", "Chocolate Laka", "Prestígio", "Confetes", "Gota de chocolate"] },
+    complementosLista: [],
+    adicionaisPagos: ADICIONAIS_CREPE,
+    imagem: "assets/ilustra-crepe-doce.jpg",
+    descricao: "Escolha o tamanho, o sabor e, se quiser, um creme adicional.",
+  },
+  {
+    id: 5, nome: "Sorvete no Copo", categoria: "sorvetes", ordem: 5,
+    tamanhos: [ { nome: "330ml", preco: 14.00, complementosGratis: 3 }, { nome: "440ml", preco: 16.50, complementosGratis: 3 }, { nome: "550ml", preco: 19.50, complementosGratis: 4 } ],
+    opcaoInclusa: { label: "Sabor do sorvete", opcoes: ["Chocolate", "Morango", "Creme suíço", "Flocos"] },
+    complementosLista: COMPLEMENTOS, usaComplementosLoja: true,
+    adicionaisPagos: ADICIONAIS, usaAdicionaisLoja: true,
+    imagem: "assets/ilustra-sorvete.jpg",
+    descricao: "Escolha o tamanho, o sabor, os complementos grátis e os adicionais.",
+  },
+  {
+    id: 6, nome: "Milkshake", categoria: "milkshake", ordem: 6,
+    tamanhos: [ { nome: "300ml", preco: 14.00, complementosGratis: 1 }, { nome: "400ml", preco: 16.00, complementosGratis: 1 }, { nome: "500ml", preco: 18.00, complementosGratis: 1 } ],
+    opcaoInclusa: { label: "Sabor do shake", opcoes: ["Chocolate", "Morango", "Creme suíço", "Flocos", "Paçoca", "Ovomaltine", "Maracujá"] },
+    rotuloComplementos: "Calda grátis",
+    complementosLista: ["Chocolate", "Morango", "Maracujá"],
+    adicionaisPagos: [ { nome: "Nutella", preco: 4.00 }, { nome: "Ovomaltine", preco: 2.50 } ],
+    imagem: "assets/ilustra-milkshake.jpg",
+    descricao: "Escolha o tamanho, o sabor e a calda.",
+  },
+];
+
+const categorias = [
+  { id: "acai",      nome: "Açaí",            icone: "fa-bowl-food",   ordem: 1 },
+  { id: "crepes",    nome: "Crepes",          icone: "fa-cookie-bite", ordem: 2 },
+  { id: "sorvetes",  nome: "Sorvete no copo", icone: "fa-ice-cream",   ordem: 3 },
+  { id: "milkshake", nome: "Milkshake",       icone: "fa-glass-water", ordem: 4 },
+];
+
+// Configurações da loja (só os campos abaixo; o resto o dono ajusta no painel)
+const CONFIG = {
+  nomeLoja: "Mamona's Açaí",
+  whatsapp: "5551997619270",
+  entregaDisponivel: true,
+  retiradaDisponivel: false,
+  // Campo Belo: grátis a partir de R$ 20; abaixo disso a taxa ainda não foi definida (a combinar)
+  taxasEntrega: [ { bairro: "Campo Belo", taxa: null, gratisAcima: 20 } ],
+  aceitarOutrosBairros: false,
+  entregaGratis: [],
+  horarioAtivo: true,
+  horarios: [
+    { aberto: true,  abre: "14:00", fecha: "23:00", pausaIni: "", pausaFim: "" }, // domingo
+    { aberto: true,  abre: "18:00", fecha: "23:00", pausaIni: "", pausaFim: "" }, // segunda
+    { aberto: true,  abre: "18:00", fecha: "23:00", pausaIni: "", pausaFim: "" }, // terça
+    { aberto: false, abre: "18:00", fecha: "23:00", pausaIni: "", pausaFim: "" }, // quarta (fechado)
+    { aberto: true,  abre: "18:00", fecha: "23:00", pausaIni: "", pausaFim: "" }, // quinta
+    { aberto: true,  abre: "18:00", fecha: "00:00", pausaIni: "", pausaFim: "" }, // sexta
+    { aberto: true,  abre: "14:00", fecha: "00:00", pausaIni: "", pausaFim: "" }, // sábado
+  ],
+  complementosLoja: COMPLEMENTOS,
+  adicionaisLoja: ADICIONAIS,
+  precoComplementoExtra: 0,
+  precoAcaiPuro: 0,
+  instagram: "@mamonas_acai_",
+  sobreLink: "https://www.instagram.com/mamonas_acai_/",
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+const auth = firebase.auth();
+const log = document.getElementById("log"), btn = document.getElementById("btn");
+const addLog = (msg, tipo = "ok") => { const s = document.createElement("span"); s.className = tipo; s.textContent = msg; log.appendChild(s); log.appendChild(document.createElement("br")); log.scrollTop = log.scrollHeight; };
+
+// Grava só se o documento ainda não existir
+async function gravarSeNovo(ref, dados, rotulo) {
+  const doc = await ref.get({ source: "server" });
+  if (doc.exists) { addLog(`– já existe, pulado: ${rotulo}`, "pulo"); return false; }
+  await ref.set(dados);
+  addLog(`✔ ${rotulo}`, "ok");
+  return true;
+}
+
+btn.addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim(), senha = document.getElementById("senha").value;
+  if (!email || !senha) { addLog("Preencha o e-mail e a senha.", "err"); return; }
+  if (firebaseConfig.projectId === "PREENCHER") { addLog("Falta colar o firebaseConfig do projeto do Mamona's nesta página.", "err"); return; }
+  btn.disabled = true; log.innerHTML = "";
+  try { await auth.signInWithEmailAndPassword(email, senha); addLog("✔ Login ok", "ok"); }
+  catch (e) { addLog(`✘ Falha no login — ${e.message}`, "err"); btn.disabled = false; return; }
+
+  let erros = 0;
+  addLog("▶ Produtos", "info");
+  for (const p of produtos) {
+    try {
+      await gravarSeNovo(db.collection("produtos").doc(String(p.id)), {
+        ...p, preco: Math.min(...p.tamanhos.map((t) => t.preco)), ativo: true, destaque: false,
+        disponibilidade: "pronta", prazoDias: null,
+        criadoEm: firebase.firestore.FieldValue.serverTimestamp(),
+      }, p.nome);
+    } catch (e) { addLog(`✘ ${p.nome} — ${e.message}`, "err"); erros++; }
+  }
+  addLog("▶ Categorias", "info");
+  for (const c of categorias) {
+    try { await gravarSeNovo(db.collection("categorias").doc(c.id), c, `Categoria ${c.nome}`); }
+    catch (e) { addLog(`✘ ${c.nome} — ${e.message}`, "err"); erros++; }
+  }
+  addLog("▶ Configurações da loja", "info");
+  try {
+    const ref = db.collection("configuracoes").doc("geral");
+    const atual = await ref.get({ source: "server" });
+    const dados = atual.exists ? Object.fromEntries(Object.entries(CONFIG).filter(([k]) => atual.data()[k] === undefined)) : CONFIG;
+    if (Object.keys(dados).length) { await ref.set(dados, { merge: true }); addLog(`✔ ${Object.keys(dados).length} configurações gravadas`, "ok"); }
+    else addLog("– configurações já existiam, nada mudou", "pulo");
+  } catch (e) { addLog(`✘ Configurações — ${e.message}`, "err"); erros++; }
+
+  addLog("", "info");
+  addLog(erros ? `Terminou com ${erros} erro(s).` : "Pronto! Agora apague esta página do site.", erros ? "err" : "info");
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>
