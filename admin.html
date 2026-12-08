@@ -507,6 +507,9 @@
     .lb-lista { display: flex; flex-wrap: wrap; gap: 6px; }
     .lb-chip { font-size: .78rem; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; }
     .lb-chip small { color: var(--muted); }
+    .lb-escolha { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; padding: 6px 12px; }
+    .lb-escolha input { width: 18px; height: 18px; accent-color: var(--gold); }
+    .lb-escolha:has(input:not(:checked)) { opacity: .55; }
     .lb-fora { display: flex; flex-direction: column; gap: 4px; max-height: 200px; overflow-y: auto; }
     .lb-fora label { display: flex; align-items: center; gap: 8px; font-size: .85rem; cursor: pointer; }
     #painel-estoque { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
@@ -7187,9 +7190,9 @@ function toast(msg, tipo = "ok") {
 // ── AUTO-INIT ─────────────────────────────────────────────────────────────
 if (sessionStorage.getItem("admin_ok") === "1") inicializar();
 </script>
-<script src="estoque-loja.js?v=20261107a"></script>
-<script src="post-do-dia.js?v=20261107a"></script>
-<script src="impressora.js?v=20261107a"></script>
-<script src="pix.js?v=20261107a"></script>
+<script src="estoque-loja.js?v=20261208a"></script>
+<script src="post-do-dia.js?v=20261208a"></script>
+<script src="impressora.js?v=20261208a"></script>
+<script src="pix.js?v=20261208a"></script>
 </body>
 </html>

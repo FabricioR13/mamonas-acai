@@ -1,34 +1,54 @@
 // ═════════════════════════════════════════════════════════════════════════════
 //  MAMONA'S AÇAÍ — Lista de itens do estoque + estoque ligado aos ingredientes
-//  • LISTA_LOJA: todos os itens que a loja trabalha, por grupo (montada do cardápio de dez/2026)
+//  • LISTA_LOJA: todos os itens que a loja trabalha, por grupo (montada do cardápio do Mamona's, dez/2026)
 //  • "Lista da loja": confere o estoque com essa lista (cria o que falta, renomeia,
 //    e oferece tirar o que não é mais usado) sem perder quantidade nem histórico
 //  • Mantimento zerado → o ingrediente ligado sai da loja; repôs → volta sozinho
 //  TF Solutions
 // ═════════════════════════════════════════════════════════════════════════════
 
-const GRUPOS_ESTOQUE = ["Copos e tampas", "Açaí", "Mantimentos", "Sorvetes", "Bebidas", "Outros"];
+const GRUPOS_ESTOQUE = ["Copos e tampas", "Açaí", "Mantimentos", "Crepes", "Sorvetes", "Shake", "Embalagens", "Bebidas", "Outros"];
 
 // tipo: "copo" (liga aos tamanhos), "sorvete" (liga ao sabor), "refri" (liga às bebidas),
 //       "mantimento" (liga ao complemento/adicional da loja). apelidos = nomes antigos do mesmo item.
 const LISTA_LOJA = [
-  // Mamona's (dez/2026): montada a partir do cardápio — o dono ajusta pelo painel (Estoque)
+  // Mamona's (dez/2026): montada a partir do cardápio. "opcional: true" = vem desmarcado na
+  // hora de montar a lista (o dono marca só se quiser controlar). Tudo pode ser mudado no painel.
   ...["250ml", "330ml", "440ml", "550ml", "700ml", "1L"].map(t => ({
     nome: `Copo e tampa ${t}`, grupo: "Copos e tampas", unidade: "copo", minimo: 20, tipo: "copo", tam: t,
     apelidos: [`Copo ${t}`, `Copo e tampa ${t}`, t === "1L" ? "Copo 1 litro" : `Copo de ${t}`] })),
+  ...["300ml", "400ml", "500ml"].map(t => ({
+    nome: `Copo de shake ${t}`, grupo: "Copos e tampas", unidade: "copo", minimo: 20, tipo: "copo", tam: t, apelidos: [`Copo shake ${t}`] })),
+  { nome: "Copo de crepe (duplo)", grupo: "Copos e tampas", unidade: "copo", minimo: 20, apelidos: [] },
+  { nome: "Copo de crepe (triplo)", grupo: "Copos e tampas", unidade: "copo", minimo: 20, apelidos: [] },
   { nome: "Açaí Polpa Norte", grupo: "Açaí", unidade: "balde", minimo: 1, apelidos: ["Polpa Norte", "Açaí polpa norte"] },
   { nome: "Açaí Premium", grupo: "Açaí", unidade: "balde", minimo: 1, apelidos: ["Premium", "Açaí premium"] },
+  // Complementos e adicionais (ligados ao ingrediente da loja com o mesmo nome)
   ...[
     ["Leite condensado", "unidade"], ["Leite em pó", "pacote"], ["Calda de morango", "frasco"], ["Calda de chocolate", "frasco"],
-    ["Calda Fini", "frasco"], ["Coco ralado", "pacote"], ["Paçoca", "caixa"], ["Amendoim triturado", "pacote"],
-    ["Granola", "pacote"], ["Aveia", "pacote"], ["Chocoball", "pacote"], ["Goma", "pacote"],
-    ["Oreo", "pacote"], ["Confetes", "pacote"], ["Stikadinho", "pacote"], ["Ovomaltine", "pote"], ["Prestígio", "caixa"],
+    ["Calda Fini", "frasco"], ["Coco ralado", "pacote"], ["Banana", "dúzia"], ["Manga", "unidade"], ["Abacaxi", "unidade"],
+    ["Paçoca", "caixa"], ["Amendoim triturado", "pacote"], ["Granola", "pacote"], ["Aveia", "pacote"], ["Chocoball", "pacote"], ["Goma", "pacote"],
+    ["Kiwi", "unidade"], ["Oreo", "pacote"], ["Confetes", "pacote"], ["Stikadinho", "pacote"], ["Ovomaltine", "pote"], ["Prestígio", "caixa"],
     ["Gota de chocolate", "pacote"], ["Batom preto", "caixa"], ["Batom branco", "caixa"],
     ["Creme de avelã", "pote"], ["Creme Ninho", "pote"], ["Creme de morango", "pote"], ["Creme de chocolate ao leite", "pote"],
     ["Creme de chocolate branco", "pote"], ["Creme de cookies", "pote"], ["Nutella", "pote"],
-  ].map(([nome, unidade, apelidos]) => ({ nome, grupo: "Mantimentos", unidade, minimo: 1, tipo: "mantimento", apelidos: apelidos || [] })),
+  ].map(([nome, unidade]) => ({ nome, grupo: "Mantimentos", unidade, minimo: 1, tipo: "mantimento", apelidos: [] })),
+  // Crepes: os doces que só aparecem no crepe + massa e recheios salgados (vêm desmarcados)
+  ...[["Chocolate Laka", "barra"], ["Sonho de Valsa", "pacote"], ["Ouro Branco", "pacote"], ["Kit Kat", "caixa"], ["Chocolate ao leite (barra)", "barra"]]
+    .map(([nome, unidade]) => ({ nome, grupo: "Crepes", unidade, minimo: 1, apelidos: [] })),
+  ...[["Massa de crepe", "pacote"], ["Frango desfiado", "kg"], ["Queijo", "kg"], ["Requeijão", "pote"], ["Presunto", "kg"],
+      ["Calabresa", "kg"], ["Bacon", "kg"], ["Tomate", "kg"], ["Orégano", "pacote"]]
+    .map(([nome, unidade]) => ({ nome, grupo: "Crepes", unidade, minimo: 1, opcional: true, apelidos: [] })),
+  // Sorvete (sabores ligados ao Sorvete no Copo)
   ...["Chocolate", "Morango", "Creme suíço", "Flocos"].map(sabor => ({
     nome: `Sorvete ${sabor}`, grupo: "Sorvetes", unidade: "pote", minimo: 1, tipo: "sorvete", sabor, apelidos: [] })),
+  // Shake
+  { nome: "Leite (shake)", grupo: "Shake", unidade: "litro", minimo: 2, opcional: true, apelidos: ["Leite"] },
+  { nome: "Calda de maracujá", grupo: "Shake", unidade: "frasco", minimo: 1, opcional: true, apelidos: [] },
+  { nome: "Canudo", grupo: "Shake", unidade: "pacote", minimo: 1, opcional: true, apelidos: ["Canudos"] },
+  // Embalagens (vêm desmarcadas)
+  ...[["Colher descartável", "pacote"], ["Guardanapo", "pacote"], ["Sacola de entrega", "pacote"], ["Lacre / adesivo", "rolo"]]
+    .map(([nome, unidade]) => ({ nome, grupo: "Embalagens", unidade, minimo: 1, opcional: true, apelidos: [] })),
 ];
 
 // Nome "limpo" para comparar: sem acento, sem &/'/., sem "de/do/da", minúsculo
@@ -207,7 +227,9 @@ function abrirListaBru() {
   const renomeados = existentes.filter(x => x.e.nome !== x.d.nome);
   document.getElementById("listabru-conteudo").innerHTML = `
     <p class="lb-sec"><strong>${LISTA_LOJA.length} itens na lista</strong> <small>· ${existentes.length} já estão no estoque · ${novos.length} novos</small></p>
-    ${novos.length ? `<h3 class="np-sec">Novos (entram como "Falta contar")</h3>${porGrupo(novos, d => chip(d.nome, d.unidade))}` : `<p class="lb-sec"><small>Nenhum item novo — tudo já está no estoque.</small></p>`}
+    ${novos.length ? `<h3 class="np-sec">Novos (entram como "Falta contar")</h3>
+      <p class="lb-sec"><small>Marque o que quer controlar no estoque. Os desmarcados ficam de fora (dá para montar a lista de novo depois).</small></p>
+      ${porGrupo(novos, d => `<label class="lb-chip lb-escolha"><input type="checkbox" data-lb-novo="${novos.indexOf(d)}" ${d.opcional ? "" : "checked"}> ${_escAttr(d.nome)} <small>${_escAttr(d.unidade)}</small></label>`)}` : `<p class="lb-sec"><small>Nenhum item novo — tudo já está no estoque.</small></p>`}
     ${renomeados.length ? `<h3 class="np-sec">Ganham o nome da lista <small style="color:var(--muted);font-weight:400">(a quantidade continua)</small></h3>
       <div class="lb-lista">${renomeados.map(x => chip(`${x.e.nome} → ${x.d.nome}`)).join("")}</div>` : ""}
     ${existentes.some(x => x.juntos.length) ? `<p class="lb-sec"><small>As bebidas ${existentes.filter(x => x.juntos.length).flatMap(x => [x.e, ...x.juntos]).map(e => e.nome).join(", ")} viram um item só: "Refri".</small></p>` : ""}
@@ -220,7 +242,10 @@ function abrirListaBru() {
 
 async function aplicarListaBru() {
   if (!_planoLista) return;
-  const { novos, existentes, fora } = _planoLista;
+  const { existentes, fora } = _planoLista;
+  // Só entram os novos que ficaram marcados
+  const marcados = new Set([...document.querySelectorAll("[data-lb-novo]")].filter(c => c.checked).map(c => Number(c.dataset.lbNovo)));
+  const novos = _planoLista.novos.filter((d, i) => marcados.has(i));
   const btn = document.getElementById("listabru-ok");
   btn.disabled = true;
   try {

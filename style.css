@@ -564,9 +564,9 @@ footer{background:var(--secondary-color);color:#fff;text-align:center;padding:2r
 
 /* Logo com imagem própria (Açaí da Bru): mostra o logo inteiro, sem recorte em círculo,
    e esconde o nome em texto visualmente (continua acessível para leitores de tela) */
-.logo--com-imagem .logo-img{width:auto;height:3.4rem;border-radius:0;border:none;box-shadow:none;object-fit:contain}
+.logo--com-imagem .logo-img{width:3.4rem;height:3.4rem;border-radius:50%;border:2px solid #fff;box-shadow:0 2px 8px rgba(46,20,70,.25);object-fit:cover}
 .logo--com-imagem h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (min-width:768px){.logo--com-imagem .logo-img{height:3.8rem}}
+@media (min-width:768px){.logo--com-imagem .logo-img{width:3.8rem;height:3.8rem}}
 
 /* Entrega: Número e Bairro lado a lado */
 .form-row{display:flex;gap:.8rem}

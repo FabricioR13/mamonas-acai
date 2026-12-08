@@ -6,3 +6,7 @@ originais/
 
 # Demo antiga só para consulta
 docs-antigos/
+
+# Página que cadastra o cardápio inicial (uso único, não vai para o site)
+primeiros-dados.html
+atualizar-acai.html
