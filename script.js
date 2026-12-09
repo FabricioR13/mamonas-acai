@@ -775,6 +775,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     let detailAdicionaisPorCopo = [[]];
     // "Só açaí puro" por copo: o cliente marca quando não quer complemento nenhum (tem acréscimo)
     let detailPuroPorCopo = [false];
+    // Editando um item que já está no carrinho (chave do item) — null quando é um produto novo
+    let editandoChave = null;
     const adicionaisSelecionadosTodos = () => detailAdicionaisPorCopo.flat();
 
     const detailTamanhoAtual = () => {
@@ -846,7 +848,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             return puroHtml(copoIdx) + lista.map((nome) => {
                 const marcado = sel.includes(nome);
                 // Sem preço de extra configurado, mantém o comportamento antigo: trava no limite grátis
-                const desabilitado = !marcado && atingiuLimite && !precoExtra;
+                const desabilitado = !!detailPuroPorCopo[copoIdx] || (!marcado && atingiuLimite && !precoExtra);
                 const ehExtra = !marcado && atingiuLimite && precoExtra;
                 return `<label class="detail-checklist-item${marcado ? " selecionado" : ""}${desabilitado ? " desabilitado" : ""}">
                     <span class="detail-checklist-item-nome"><input type="checkbox" data-copo="${copoIdx}" data-complemento="${nome}" ${marcado ? "checked" : ""} ${desabilitado ? "disabled" : ""}> ${nome}</span>
@@ -881,10 +883,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     const adicionaisHtml = (copoIdx) => {
         const lista = Array.isArray(detailProdutoAtual?.adicionaisPagos) ? detailProdutoAtual.adicionaisPagos : [];
         const sel = detailAdicionaisPorCopo[copoIdx] || [];
+        // Açaí puro é só o açaí: adicionais ficam bloqueados nesse copo
+        const bloqueado = temEscolhaComplementos(detailProdutoAtual) && !!detailPuroPorCopo[copoIdx];
         return lista.map((item) => {
             const marcado = sel.some((a) => a.nome === item.nome);
-            return `<label class="detail-checklist-item${marcado ? " selecionado" : ""}">
-                <span class="detail-checklist-item-nome"><input type="checkbox" data-copo="${copoIdx}" data-adicional="${item.nome}" ${marcado ? "checked" : ""}> ${item.nome}</span>
+            return `<label class="detail-checklist-item${marcado ? " selecionado" : ""}${bloqueado ? " desabilitado" : ""}">
+                <span class="detail-checklist-item-nome"><input type="checkbox" data-copo="${copoIdx}" data-adicional="${item.nome}" ${marcado ? "checked" : ""} ${bloqueado ? "disabled" : ""}> ${item.nome}</span>
                 <span class="detail-checklist-item-preco">+ ${formatarMoeda(Number(item.preco) || 0)}</span>
             </label>`;
         }).join("");
@@ -902,7 +906,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         detailPriceEl.textContent = formatarMoeda(detailPrecoUnitario());
     };
 
-    const abrirDetalhe = (produtoId) => {
+    const abrirDetalhe = (produtoId, itemEditado) => {
         const produto = produtos.find((p) => p.id === produtoId);
         if (!produto) return;
         detailProdutoAtual = produto;
@@ -980,12 +984,33 @@ document.addEventListener("DOMContentLoaded", async () => {
             detailInclusoGroup.hidden = true;
         }
 
+        // Editar item do carrinho: volta com o que o cliente já tinha escolhido
+        editandoChave = itemEditado ? itemEditado._chave : null;
+        if (itemEditado) {
+            const nomeTam = itemEditado.tamanhoSelecionado || itemEditado.nomeTamanhoBase;
+            const idxTam = tamanhos.findIndex((t) => t.nome === nomeTam);
+            if (idxTam >= 0) { detailTamanhoIdx = idxTam; if (temTamanhos) detailSizeSelect.value = String(idxTam); }
+            if (!detailInclusoGroup.hidden && itemEditado.opcaoInclusaSelecionada) {
+                detailInclusoSelect.value = itemEditado.opcaoInclusaSelecionada;
+                detailInclusoSelect.dispatchEvent(new Event("change"));
+            }
+            const copos = coposDoProduto(produto);
+            const lista = Array.isArray(produto.complementosLista) ? produto.complementosLista : [];
+            const compPorCopo = itemEditado.complementosPorCopo || [itemEditado.complementosSelecionados || []];
+            const adicPorCopo = itemEditado.adicionaisPorCopo || [itemEditado.adicionaisSelecionados || []];
+            const pagos = Array.isArray(produto.adicionaisPagos) ? produto.adicionaisPagos : [];
+            detailComplementosPorCopo = Array.from({ length: copos }, (_, i) => (compPorCopo[i] || []).filter((c) => lista.includes(c)));
+            // Pega o preço de hoje do adicional (se mudou no painel, vale o novo)
+            detailAdicionaisPorCopo = Array.from({ length: copos }, (_, i) => (adicPorCopo[i] || []).map((a) => pagos.find((x) => x.nome === a.nome)).filter(Boolean));
+            detailPuroPorCopo = Array.from({ length: copos }, (_, i) => !!itemEditado.acaiPuroPorCopo?.[i]);
+        }
+
         renderDetailComplementos();
         renderDetailAdicionais();
         atualizarPrecoDetalhe();
 
         detailComprarBtn.disabled = esgotado;
-        detailComprarBtn.textContent = esgotado ? "Esgotado" : "Adicionar ao carrinho";
+        detailComprarBtn.textContent = esgotado ? "Esgotado" : (itemEditado ? "Salvar alterações" : "Adicionar ao carrinho");
 
         detailOverlay.classList.add("show");
         detailModal.classList.add("show");
@@ -997,6 +1022,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         detailModal.classList.remove("show");
         detailProdutoAtual = null;
         unlockScroll();
+        if (editandoChave) { editandoChave = null; abrirCarrinho(); }
     };
 
     detailClose.addEventListener("click", fecharDetalhe);
@@ -1049,7 +1075,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             // Açaí puro: tira os complementos desse copo (os adicionais pagos continuam)
             const i = Number(inputPuro.dataset.puro) || 0;
             detailPuroPorCopo[i] = inputPuro.checked;
-            if (inputPuro.checked) detailComplementosPorCopo[i] = [];
+            if (inputPuro.checked) { detailComplementosPorCopo[i] = []; detailAdicionaisPorCopo[i] = []; }
+            renderDetailAdicionais();
         } else {
         const nome = input.dataset.complemento;
         const copoIdx = Number(input.dataset.copo) || 0;
@@ -1120,7 +1147,14 @@ document.addEventListener("DOMContentLoaded", async () => {
             }
         }
         const puros = temEscolhaComplementos(detailProdutoAtual) ? detailPuroPorCopo.map(Boolean) : null;
-        adicionarAoCarrinho(detailProdutoAtual.id, null, {
+        let qtdEditada = 0;
+        if (editandoChave) {
+            const antigo = carrinho.find((i) => i._chave === editandoChave);
+            qtdEditada = antigo ? antigo.quantidade : 0;
+            carrinho = carrinho.filter((i) => i._chave !== editandoChave);
+        }
+        const novoItem = adicionarAoCarrinho(detailProdutoAtual.id, null, {
+            semSugestao: !!editandoChave,
             acaiPuroPorCopo: puros && puros.some(Boolean) ? puros : null,
             precoPuro: precoAcaiPuro(detailProdutoAtual),
             tamanho: detailSizeGroup.hidden ? null : detailTamanhoAtual().nome,
@@ -1136,6 +1170,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             limiteGratis: limiteGratisPorCopo(),
             precoExtra: precoComplementoExtra(detailProdutoAtual),
         });
+        if (novoItem && qtdEditada > 1) { novoItem.quantidade += qtdEditada - 1; atualizarCarrinho(); }
         fecharDetalhe();
     });
 
@@ -1511,8 +1546,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         if (productCard) animacaoVoarParaCarrinho(productCard);
         const itemNoCarrinho = carrinho.find((item) => item._chave === chave);
+        let itemNovo = null;
         if (itemNoCarrinho) itemNoCarrinho.quantidade++;
-        else carrinho.push({
+        else carrinho.push(itemNovo = {
             ...produto,
             preco,
             quantidade: 1,
@@ -1533,7 +1569,8 @@ document.addEventListener("DOMContentLoaded", async () => {
             _chave: chave,
         });
         atualizarCarrinho();
-        mostrarSugestao(produto);
+        if (!opcoes.semSugestao) mostrarSugestao(produto);
+        return itemNoCarrinho || itemNovo;
     };
 
     // --- "COMBINA COM": depois de adicionar, sugere um produto que a dona escolheu no admin ---
@@ -1620,6 +1657,11 @@ document.addEventListener("DOMContentLoaded", async () => {
         atualizarCarrinho();
     };
 
+    // Item que tem escolhas (tamanho, sabor, complementos, adicionais) pode ser editado no carrinho
+    const produtoPersonalizavel = (id) => !!document.querySelector(`.product-card[data-id="${id}"][data-precisa-detalhe="1"]`)
+        || (() => { const p = produtos.find((x) => x.id === id); return !!p && (tamanhosDoProduto(p).length > 1 || !!p.opcaoInclusa?.opcoes?.length
+            || !!p.complementosLista?.length || !!p.adicionaisPagos?.length); })();
+
     const atualizarCarrinho = () => {
         // Entrega grátis por valor depende do total dos itens: atualiza o aviso a cada mudança
         try { atualizarAvisoEntrega(); } catch (e) { /* ainda não montado */ }
@@ -1640,6 +1682,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                                     <button class="quantity-btn" data-action="diminuir">-</button>
                                     <span class="quantity">${item.quantidade}</span>
                                     <button class="quantity-btn" data-action="aumentar">+</button>
+                                    ${produtoPersonalizavel(item.id) ? `<button type="button" class="cart-item-editar"><i class="fa-solid fa-pen" aria-hidden="true"></i> Editar</button>` : ""}
                                 </div>
                             </div>
                             <button class="remove-item-btn">&times;</button>
@@ -2239,6 +2282,11 @@ document.addEventListener("DOMContentLoaded", async () => {
             const chave = cartItem.dataset.key;
             if (e.target.matches(".quantity-btn"))
                 alterarQuantidade(chave, e.target.dataset.action);
+            if (e.target.closest(".cart-item-editar")) {
+                const item = carrinho.find((i) => i._chave === chave);
+                if (item) { fecharCarrinho(); abrirDetalhe(item.id, item); }
+                return;
+            }
             if (e.target.matches(".remove-item-btn")) {
                 carrinho = carrinho.filter((i) => i._chave !== chave);
                 atualizarCarrinho();

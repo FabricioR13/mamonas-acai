@@ -714,3 +714,7 @@ a, button, .product-card, .category-chip, .category-tile, .promo-card, [role="bu
   .capas-titulo{font-size:1.1rem}
 }
 @media (max-width:420px){.capas-lista .category-tile--foto{flex-basis:44%}}
+
+/* Editar item do carrinho */
+.cart-item-editar{margin-left:auto;display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .7rem;border:1px solid #5B2A86;border-radius:999px;background:transparent;color:#5B2A86;font-size:.8rem;font-weight:700;cursor:pointer;font-family:inherit}
+.cart-item-editar:hover{background:#5B2A86;color:#fff}
