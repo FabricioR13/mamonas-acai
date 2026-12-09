@@ -1320,6 +1320,28 @@ document.addEventListener("DOMContentLoaded", async () => {
         }
     };
 
+    // Capas das categorias (fotos grandes): o cliente toca na foto e vê só aquela categoria
+    const renderCapas = () => {
+        const box = document.getElementById("categorias-capas");
+        if (!box) return;
+        const capaDe = (c) => c.foto || c.capa || "";
+        const comCapa = categorias.filter((c) => capaDe(c) && produtos.some((p) => p.categoria === c.id));
+        if (!comCapa.length) { box.hidden = true; return; }
+        box.innerHTML = `<h2 class="capas-titulo">O que vai ser hoje?</h2>
+            <div class="capas-lista">${comCapa.map((c) => `
+                <button type="button" class="category-tile category-tile--foto${categoriaAtiva === c.id ? " capa-ativa" : ""}" data-capa="${c.id}">
+                    <img class="category-tile-photo" src="${capaDe(c)}" alt="" loading="lazy">
+                    <span class="category-tile-name">${c.nome}</span>
+                </button>`).join("")}</div>`;
+        box.hidden = false;
+    };
+    document.getElementById("categorias-capas")?.addEventListener("click", (e) => {
+        const t = e.target.closest("[data-capa]");
+        if (!t) return;
+        selecionarCategoria(categoriaAtiva === t.dataset.capa ? "all" : t.dataset.capa);
+        document.getElementById("products-heading")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
     const cardDoProduto = (p) => {
         const tagEncomenda =
             p.disponibilidade === "encomenda"
@@ -1369,6 +1391,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const filtrarEMostrarProdutos = () => {
         renderFiltros();
+        renderCapas();
         const container = document.querySelector(".products-container");
         const buscando = termoBusca.trim() !== "";
 

@@ -151,7 +151,7 @@ header{
   border:1px solid #eef2f7;
 }
 .product-card:hover{transform:translateY(-6px);box-shadow:0 16px 36px rgba(2,6,23,.12)}
-.product-img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#F7EFE3}
+.product-img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#F1EEF5}
 .product-badge-destaque{
   position:absolute;top:12px;left:12px;z-index:2;
   display:flex;align-items:center;gap:.3rem;
@@ -512,7 +512,7 @@ footer{background:var(--secondary-color);color:#fff;text-align:center;padding:2r
 }
 .promo-card:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(46,20,70,.2)}
 .promo-card:focus-visible{outline-color:var(--accent-color)}
-.promo-card-arte{width:100%;aspect-ratio:4/5;object-fit:contain;object-position:center;background:#F7EFE3;display:block}
+.promo-card-arte{width:100%;aspect-ratio:4/5;object-fit:contain;object-position:center;background:#F1EEF5;display:block}
 .promo-card-rodape{
   display:flex;align-items:center;justify-content:space-between;gap:.6rem;
   padding:.8rem 1rem;background:var(--secondary-color);color:#fff;
@@ -692,3 +692,25 @@ footer{background:var(--secondary-color);color:#fff;text-align:center;padding:2r
   .products-container:not(.category-tiles-view) .product-name{font-size:1rem}
   .products-container:not(.category-tiles-view) .product-description{-webkit-line-clamp:3}
 }
+
+/* Toque no celular: sem o fundo azul padrão do navegador; o cartão "afunda" de leve ao tocar */
+a, button, .product-card, .category-chip, .category-tile, .promo-card, [role="button"]{-webkit-tap-highlight-color:transparent}
+.product-card, .category-tile, .promo-card{transition:transform .12s ease, box-shadow .2s ease}
+.product-card:active, .category-tile:active, .promo-card:active{transform:scale(.98)!important;box-shadow:0 4px 14px rgba(46,20,70,.18)}
+.product-card:focus{outline:none}
+.product-card:focus-visible, .category-chip:focus-visible{outline:3px solid var(--primary-color);outline-offset:2px}
+
+/* Capas das categorias (Mamona's, dez/2026): fotos grandes acima dos produtos */
+.categorias-capas{margin:0 0 1.2rem}
+.capas-titulo{font-size:1.25rem;font-weight:800;color:var(--secondary-color);margin:0 0 .7rem}
+.capas-lista{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.8rem}
+.capas-lista .category-tile--foto{border:0;border-radius:16px;box-shadow:0 8px 20px rgba(46,20,70,.18)}
+.capas-lista .category-tile--foto .category-tile-name{font-size:1rem;padding:.8rem .5rem .75rem}
+.capas-lista .capa-ativa{outline:3px solid var(--primary-color);outline-offset:2px}
+@media (max-width:820px){
+  .capas-lista{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:.2rem .1rem .6rem;scrollbar-width:none}
+  .capas-lista::-webkit-scrollbar{display:none}
+  .capas-lista .category-tile--foto{flex:0 0 40%;min-width:0;scroll-snap-align:start}
+  .capas-titulo{font-size:1.1rem}
+}
+@media (max-width:420px){.capas-lista .category-tile--foto{flex-basis:44%}}

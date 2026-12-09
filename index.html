@@ -13,7 +13,7 @@
     <!-- Ícones -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Estilos -->
-    <link rel="stylesheet" href="style.css?v=20261208a" />
+    <link rel="stylesheet" href="style.css?v=20261209a" />
     <title>Mamona's Açaí</title>
     <link rel="icon" type="image/png" href="assets/favicon.png">
     <!-- Prévia do link ao compartilhar (WhatsApp, Instagram, Facebook). Se o site mudar de
@@ -86,6 +86,8 @@
     </section>
 
     <main class="products" id="produtos">
+        <!-- Capas das categorias com foto (campo "foto" da categoria, editável no painel): tocar abre a categoria -->
+        <section class="categorias-capas" id="categorias-capas" hidden aria-label="Categorias"></section>
         <!-- Preenchido pelo script.js: chips de filtro por categoria ("Todos" + categorias) -->
         <div class="products-heading" id="products-heading" hidden></div>
         <div class="products-container"><!-- cards ou categorias gerados pelo script --></div>
@@ -384,7 +386,7 @@
 
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-    <script src="./script.js?v=20261208b"></script>
+    <script src="./script.js?v=20261209a"></script>
 </body>
 
 </html>
