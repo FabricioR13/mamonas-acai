@@ -24,51 +24,52 @@
        automaticamente no recorte central automático, igual à versão anterior. -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
   <style>
+    /* Cores do Mamona's: roxo e cinza ("--gold" é o destaque do painel, aqui lilás) */
     :root {
-      --bg:      #0d0d0d;
-      --surface: #161616;
-      --card:    #1e1e1e;
-      --border:  #2a2a2a;
-      --gold:    #f0c040;
-      --gold2:   #c99a20;
-      --text:    #e8e8e8;
-      --muted:   #888;
+      --bg:      #130b1c;
+      --surface: #1a1124;
+      --card:    #22172f;
+      --border:  #352748;
+      --gold:    #c9a6f2;
+      --gold2:   #a97fe0;
+      --text:    #ece8f2;
+      --muted:   #9a90a8;
       --red:     #f44336;
       --green:   #4caf50;
       --blue:    #2196f3;
     }
     /* ── Tema claro (botão ☀/☾ no topo; cada aparelho lembra a escolha) ── */
     :root[data-tema="claro"] {
-      --bg:      #f5f2ed;
-      --surface: #f1ece5;
+      --bg:      #f5f4f7;
+      --surface: #efecf4;
       --card:    #ffffff;
-      --border:  #e2dbd0;
-      --gold:    #9a6a06;
-      --gold2:   #7d5604;
-      --text:    #231c17;
-      --muted:   #6f675f;
+      --border:  #dcd9e2;
+      --gold:    #5b2a86;
+      --gold2:   #46206a;
+      --text:    #2a2530;
+      --muted:   #6b6475;
       --red:     #c62828;
       --green:   #2e7d32;
       --blue:    #1565c0;
       color-scheme: light;
     }
     :root[data-tema="claro"] .side-btn.active,
-    :root[data-tema="claro"] .badge-destaque { background: #fbf0d6; }
+    :root[data-tema="claro"] .badge-destaque { background: #ece3f6; }
     :root[data-tema="claro"] .btn-primary { color: #fff; }
     :root[data-tema="claro"] .btn-danger { background: #fdecec; border-color: #f3c4c4; }
     :root[data-tema="claro"] .btn-danger:hover { background: #fadada; }
     :root[data-tema="claro"] .badge-inativo { background: #fdecec; }
     :root[data-tema="claro"] .badge-ativo { background: #e3f3e6; }
-    :root[data-tema="claro"] .chart-tooltip { background: #fff; box-shadow: 0 4px 14px rgba(60,40,20,.15); }
+    :root[data-tema="claro"] .chart-tooltip { background: #fff; box-shadow: 0 4px 14px rgba(46,20,70,.15); }
     :root[data-tema="claro"] .menu-badge { color: #fff; }
     :root[data-tema="claro"] .ingr-aviso,
     :root[data-tema="claro"] .ped-obs,
-    :root[data-tema="claro"] .painel-aviso { background: #fff5dc; }
-    :root[data-tema="claro"] tr:hover td { background: #faf6ef; }
-    :root[data-tema="claro"] .disp-switch span { background: #cfc6b8; }
+    :root[data-tema="claro"] .painel-aviso { background: #f3edfa; }
+    :root[data-tema="claro"] tr:hover td { background: #f6f3fa; }
+    :root[data-tema="claro"] .disp-switch span { background: #cfc8d9; }
     :root[data-tema="claro"] .disp-switch input:checked + span { background: var(--green); }
     :root[data-tema="claro"] .ped-card, :root[data-tema="claro"] .kpi, :root[data-tema="claro"] .chart-card,
-    :root[data-tema="claro"] .stat-card, :root[data-tema="claro"] .aval-card { box-shadow: 0 2px 10px rgba(60,40,20,.06); }
+    :root[data-tema="claro"] .stat-card, :root[data-tema="claro"] .aval-card { box-shadow: 0 2px 10px rgba(46,20,70,.06); }
     :root[data-tema="claro"] .mapa td[style*="rgba"] { color: #231c17 !important; }
     .tema-btn { background: var(--card); border: 1px solid var(--border); color: var(--text); border-radius: 8px; width: 36px; height: 32px; cursor: pointer; font-size: .95rem; }
     .tema-btn:hover { border-color: var(--gold); color: var(--gold); }
@@ -80,11 +81,11 @@
     html.tela-login, html.tela-login body { background: #1a0f26; overflow: hidden; overscroll-behavior: none; height: 100%; padding-bottom: 0 !important; }
     #login-screen { position: fixed; inset: 0; z-index: 2000; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
       display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 18px; padding: max(28px, env(safe-area-inset-top)) 16px max(18px, env(safe-area-inset-bottom));
-      background: radial-gradient(120% 70% at 50% 0%, #5B2A86 0%, #3a0f27 55%, #1a0f26 100%); color: #F5F4F7; font-family: "Inter", system-ui, sans-serif; }
+      background: radial-gradient(120% 70% at 50% 0%, #5B2A86 0%, #2E1446 55%, #1a0f26 100%); color: #F5F4F7; font-family: "Inter", system-ui, sans-serif; }
     .login-marca { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-    .login-logo { background: #fff; border-radius: 28px; padding: 12px 18px; box-shadow: 0 14px 40px rgba(0,0,0,.45), 0 0 0 3px rgba(242,194,48,.55); margin-bottom: 12px; }
-    .login-logo img { display: block; width: 190px; max-width: 52vw; height: auto; }
-    #login-screen h1 { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 1.5rem; color: #F3D58E; letter-spacing: .01em; }
+    .login-logo { background: none; border-radius: 50%; padding: 0; box-shadow: 0 14px 40px rgba(0,0,0,.45), 0 0 0 4px rgba(255,255,255,.35); margin-bottom: 12px; overflow: hidden; }
+    .login-logo img { display: block; width: 160px; max-width: 46vw; height: auto; border-radius: 50%; }
+    #login-screen h1 { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 1.5rem; color: #fff; letter-spacing: .01em; }
     #login-screen .login-marca p { color: rgba(255,249,242,.75); font-size: .9rem; }
     .login-box { background: #F5F4F7; color: #2A2530; border: 0; border-radius: 18px; padding: 24px 22px; width: 340px; max-width: 100%; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 18px 50px rgba(0,0,0,.4); }
     #login-screen .login-box label { color: #46206A; font-weight: 600; font-size: .85rem; }
@@ -115,6 +116,20 @@
     #app { display: none; }
     .topbar { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
     .topbar-brand { font-weight: 700; font-size: 1.05rem; color: var(--gold); display: flex; align-items: center; gap: 8px; }
+    /* Topo roxo do Mamona's (nos dois temas) */
+    .topbar { background: linear-gradient(90deg, #2E1446, #5B2A86) !important; border-bottom: 0 !important; }
+    .topbar .topbar-brand { color: #fff; }
+    .topbar #topbar-count { color: rgba(255,255,255,.75) !important; }
+    .topbar .tema-btn, .topbar .logout-btn { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.25); color: #fff; }
+    .topbar .logout-btn:hover { background: rgba(255,255,255,.22); color: #fff; }
+    .topbar-site { display: inline-flex; align-items: center; gap: 6px; background: #fff; color: #5B2A86; font-weight: 700; font-size: .82rem; padding: 6px 12px; border-radius: 999px; text-decoration: none; }
+    .topbar-site:hover { background: #f1e9fb; }
+    @media (max-width: 600px) {
+      .topbar { padding: 0 12px; }
+      .topbar .topbar-brand { font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+      .topbar-site { padding: 6px 10px; }
+      .topbar-site .ts-txt { display: none; }
+    }
     .topbar-right  { display: flex; align-items: center; gap: 12px; }
     .logout-btn { background: none; border: 1px solid var(--border); color: var(--muted); padding: 6px 14px; border-radius: 6px; cursor: pointer; font-size: .82rem; transition: .2s; }
     .logout-btn:hover { border-color: var(--red); color: var(--red); }
@@ -123,9 +138,46 @@
     .side-btn { display: flex; align-items: center; gap: 12px; text-align: left; background: none; border: none; color: var(--muted); padding: 12px 14px; border-radius: 8px; cursor: pointer; font-size: .88rem; transition: .2s; width: 100%; }
     .side-btn i { width: 18px; text-align: center; font-size: .95rem; }
     .side-btn:hover { background: var(--card); color: var(--text); }
-    .side-btn.active { background: #2a2205; color: var(--gold); font-weight: 600; }
+    .side-btn.active { background: #33204a; color: var(--gold); font-weight: 600; }
     .bottom-nav, #tab-mais .mais-grupo { display: none; }
     .atalhos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 6px; }
+    /* ── INÍCIO (resumo do dia + abrir/pausar a loja) ── */
+    .ini-topo h2 { font-size: 1.35rem; margin-bottom: 2px; }
+    .ini-topo p { color: var(--muted); font-size: .9rem; margin-bottom: 14px; }
+    .ini-loja { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; border-radius: 16px; border: 2px solid var(--border); background: var(--card); margin-bottom: 18px; }
+    .ini-loja-status { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .ini-loja-status strong { display: block; font-size: 1.15rem; }
+    .ini-loja-status small { display: block; color: var(--muted); font-size: .85rem; }
+    .ini-bolinha { width: 16px; height: 16px; border-radius: 50%; flex: none; background: var(--muted); }
+    .ini-loja.aberta { border-color: var(--green); } .ini-loja.aberta .ini-bolinha { background: var(--green); box-shadow: 0 0 0 5px rgba(34,197,94,.2); }
+    .ini-loja.pausada { border-color: var(--red); } .ini-loja.pausada .ini-bolinha { background: var(--red); box-shadow: 0 0 0 5px rgba(239,68,68,.2); }
+    .ini-loja.fechada .ini-bolinha { background: var(--muted); }
+    .ini-acoes { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 260px; justify-content: flex-end; }
+    .ini-acoes .btn { font-size: .95rem; padding: 12px 16px; border-radius: 12px; flex: 1 1 200px; justify-content: center; }
+    .ini-sub { font-size: .78rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 4px 0 8px; }
+    .ini-cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; margin-bottom: 10px; }
+    @media (max-width: 600px) { .ini-cards { gap: 6px; } .ini-card { padding: 10px; } .ini-card strong { font-size: 1.05rem !important; } }
+    .ini-card.entrada i, .ini-card.entrada strong { color: var(--green); }
+    .ini-card.saida i, .ini-card.saida strong { color: var(--red); }
+    .ini-mes { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; font-size: .9rem; margin-bottom: 8px; }
+    .ini-mes strong { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .ini-site { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 14px; margin: 6px 0 16px; text-decoration: none; color: #fff; background: linear-gradient(135deg, #5B2A86, #2E1446); }
+    .ini-site > i:first-child { font-size: 1.4rem; }
+    .ini-site span { flex: 1; display: flex; flex-direction: column; }
+    .ini-site small { color: rgba(255,255,255,.8); }
+    .ini-card { display: flex; flex-direction: column; gap: 2px; padding: 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); min-width: 0; }
+    .ini-card i { color: var(--gold); font-size: 1.1rem; margin-bottom: 4px; }
+    .ini-card span { color: var(--muted); font-size: .8rem; font-weight: 600; }
+    .ini-card strong { font-size: 1.5rem; line-height: 1.15; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .ini-card small { color: var(--muted); font-size: .74rem; }
+    .ini-card.destaque { background: linear-gradient(135deg, #5B2A86, #2E1446); border-color: transparent; color: #fff; }
+    .ini-card.destaque i { color: #F2C230; } .ini-card.destaque span, .ini-card.destaque small { color: rgba(255,255,255,.8); }
+    .ini-linha { color: var(--muted); font-size: .85rem; margin-bottom: 14px; }
+    .ini-aviso { display: block; width: 100%; text-align: left; border: 1px solid var(--gold); background: rgba(242,194,48,.12); color: var(--text); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; font-size: .9rem; cursor: pointer; }
+    .ini-atalhos { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    @media (max-width: 600px) { .ini-atalhos { grid-template-columns: 1fr 1fr; } }
+    .ini-atalhos .atalho { position: relative; }
+    .ini-badge { position: absolute; top: 8px; right: 10px; background: var(--red); color: #fff; border-radius: 999px; font-size: .72rem; padding: 1px 7px; }
     .atalho { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 18px 10px; border-radius: 14px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-size: .9rem; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
     .atalho i { font-size: 1.5rem; color: var(--gold); }
     .atalho-sair i { color: var(--red); }
@@ -170,7 +222,7 @@
     .toolbar input:focus, .toolbar select:focus { border-color: var(--gold); }
     .toolbar select option { background: var(--card); }
     .btn { padding: 9px 18px; border: none; border-radius: 8px; cursor: pointer; font-size: .88rem; font-weight: 600; transition: .15s; display: inline-flex; align-items: center; gap: 6px; }
-    .btn-primary  { background: var(--gold); color: #000; }
+    .btn-primary  { background: var(--gold); color: #1a0f26; }
     .btn-primary:hover  { background: var(--gold2); }
     .btn-danger   { background: #2a1010; color: var(--red); border: 1px solid #4a1010; }
     .btn-danger:hover   { background: #3a1515; }
@@ -227,7 +279,7 @@
     .badge { display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: .72rem; font-weight: 600; }
     .badge-ativo    { background: #0e2e18; color: var(--green); }
     .badge-inativo  { background: #2a1010; color: var(--red); }
-    .badge-destaque { background: #2a1f00; color: var(--gold); }
+    .badge-destaque { background: #2b1c3d; color: var(--gold); }
     .actions-cell { display: flex; gap: 6px; }
     .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.72); z-index: 700; align-items: center; justify-content: center; }
     .modal-overlay.show { display: flex; }
@@ -262,7 +314,7 @@
     .disp-switch input:checked + span { background: var(--green, #4caf50); }
     .disp-switch input:checked + span::before { transform: translateX(20px); }
     .disp-secao small { color: var(--muted); font-weight: 400; font-size: .75rem; }
-    .ingr-aviso { background: #2a2205; border: 1px solid var(--gold); border-radius: 10px; padding: 12px 14px; margin: 12px 0; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; font-size: .85rem; }
+    .ingr-aviso { background: #2b1c3d; border: 1px solid var(--gold); border-radius: 10px; padding: 12px 14px; margin: 12px 0; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; font-size: .85rem; }
     .ingr-add { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
     .ingr-add input { flex: 1; min-width: 140px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; color: var(--text); font-size: .9rem; }
     .ingr-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
@@ -433,16 +485,16 @@
     /* Pausar pedidos: motivos */
     .pausa-opcoes { display: flex; flex-direction: column; gap: 6px; }
     .pausa-op { display: flex; gap: 10px; align-items: flex-start; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px; cursor: pointer; font-size: .88rem; }
-    .pausa-op:has(input:checked) { border-color: var(--gold); background: rgba(240,192,64,.08); }
+    .pausa-op:has(input:checked) { border-color: var(--gold); background: rgba(201,166,242,.08); }
     .pausa-op input { margin-top: 3px; accent-color: var(--gold); }
     .pausa-op small { display: block; color: var(--muted); font-size: .76rem; margin-top: 2px; }
     /* Estoque: parcerias e perdas */
     .sd-tipos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 4px; }
     .sd-tipo { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-weight: 700; cursor: pointer; font-size: .9rem; }
-    .sd-tipo.ativo { border-color: var(--gold); background: rgba(240,192,64,.12); color: var(--gold); }
+    .sd-tipo.ativo { border-color: var(--gold); background: rgba(201,166,242,.12); color: var(--gold); }
     .sd-itens { display: flex; flex-direction: column; gap: 4px; max-height: 38vh; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; padding: 6px; background: var(--surface); }
     .sd-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; border-radius: 8px; font-size: .85rem; }
-    .sd-item.marcado { background: rgba(240,192,64,.10); }
+    .sd-item.marcado { background: rgba(201,166,242,.10); }
     .sd-item small { display: block; color: var(--muted); font-size: .72rem; }
     .sd-item input { width: 74px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 7px 8px; color: var(--text); font-size: .9rem; text-align: center; }
     .sd-grupo { font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin: 6px 8px 0; }
@@ -581,7 +633,7 @@
     .ped-itens { list-style: none; display: flex; flex-direction: column; gap: 6px; border-top: 1px dashed var(--border); border-bottom: 1px dashed var(--border); padding: 8px 0; font-size: .83rem; }
     .ped-itens li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; }
     .ped-itens small { width: 100%; color: var(--muted); font-size: .75rem; line-height: 1.35; }
-    .ped-obs { font-size: .8rem; background: #2a2205; border-radius: 8px; padding: 6px 9px; }
+    .ped-obs { font-size: .8rem; background: #2b1c3d; border-radius: 8px; padding: 6px 9px; }
     .ped-card.ped-fora-card { border-color: var(--red); border-left-color: var(--red); }
     .ped-fora { display: flex; gap: 10px; align-items: flex-start; background: #3a0f0f; border: 1px solid #7a1f1f; color: #ffb4ab; border-radius: 8px; padding: 8px 10px; font-size: .82rem; }
     .ped-fora > i { font-size: 1.05rem; margin-top: 2px; color: var(--red); }
@@ -616,7 +668,7 @@
     .kpi small { color: var(--muted); font-size: .75rem; }
     .var { font-size: .72rem; font-weight: 600; }
     .var-boa { color: var(--green); } .var-ruim { color: var(--red); } .var-neutra { color: var(--muted); font-weight: 400; }
-    .painel-aviso { background: #2a2205; border: 1px solid var(--gold); border-radius: 10px; padding: 10px 14px; font-size: .83rem; margin-bottom: 14px; }
+    .painel-aviso { background: #2b1c3d; border: 1px solid var(--gold); border-radius: 10px; padding: 10px 14px; font-size: .83rem; margin-bottom: 14px; }
     .painel-aviso i { color: var(--gold); margin-right: 4px; }
     #tab-painel td[style*="text-align:right"], #tab-caixa td[style*="text-align:right"] { white-space: nowrap; }
     .painel-duplo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -639,7 +691,7 @@
     .barra-h-valor { text-align: right; font-weight: 700; }
     .barra-h-valor small { color: var(--muted); font-weight: 400; margin-left: 4px; }
     @media (max-width: 600px) { .barra-h { grid-template-columns: 1fr; gap: 3px; } .barra-h-valor { text-align: left; } }
-    .chart-bar.is-sel { fill: var(--gold) !important; filter: drop-shadow(0 0 6px rgba(240,192,64,.6)); }
+    .chart-bar.is-sel { fill: var(--gold) !important; filter: drop-shadow(0 0 6px rgba(201,166,242,.6)); }
     .hora-dica { font-size: .75rem; color: var(--muted); margin: 4px 0 8px; text-align: center; }
     .hora-pedidos { border-top: 1px solid var(--border); margin-top: 8px; padding: 12px 0 8px; display: flex; flex-direction: column; gap: 8px; }
     .hp-topo { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .9rem; }
@@ -761,6 +813,7 @@
   <div class="topbar">
     <div class="topbar-brand" id="topbar-brand-nome">Admin</div>
     <div class="topbar-right">
+      <a class="topbar-site" href="index.html" target="_blank" rel="noopener" title="Abrir o catálogo como o cliente vê"><i class="fa-solid fa-store"></i><span class="ts-txt"> Ver o site</span></a>
       <span style="font-size:.8rem;color:var(--muted)" id="topbar-count"></span>
       <button class="tema-btn" id="tema-btn" onclick="alternarTema()" title="Tela clara ou escura"><i class="fa-solid fa-sun"></i></button>
       <button class="logout-btn" onclick="fazerLogout()"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sair</button>
@@ -769,17 +822,18 @@
 
   <!-- Celular: menu na parte de baixo (o que não cabe fica em "Mais") -->
   <nav class="bottom-nav" id="bottom-nav" aria-label="Menu">
-    <button data-bn="pedidos" class="ativo" onclick="irPara('pedidos')"><i class="fa-solid fa-receipt"></i><span>Pedidos</span><b class="bn-badge" id="bn-ped-badge" hidden>0</b></button>
+    <button data-bn="inicio" class="ativo" onclick="irPara('inicio')"><i class="fa-solid fa-house"></i><span>Início</span></button>
+    <button data-bn="pedidos" onclick="irPara('pedidos')"><i class="fa-solid fa-receipt"></i><span>Pedidos</span><b class="bn-badge" id="bn-ped-badge" hidden>0</b></button>
     <button data-bn="pdv" onclick="irPara('pdv')"><i class="fa-solid fa-cash-register"></i><span>PDV</span></button>
     <button data-bn="estoque" onclick="irPara('estoque')"><i class="fa-solid fa-boxes-stacked"></i><span>Estoque</span><b class="bn-badge" id="bn-est-badge" hidden>0</b></button>
-    <button data-bn="painel" onclick="irPara('painel')"><i class="fa-solid fa-gauge-high"></i><span>Painel</span></button>
     <button data-bn="mais" onclick="irPara('mais')"><i class="fa-solid fa-ellipsis"></i><span>Mais</span></button>
   </nav>
 
   <div class="app-body">
   <div class="sidebar">
     <span class="side-grupo" role="button" tabindex="0" title="Abrir Dia a dia" onclick="abrirGrupoMenu(this)" onkeydown="if(event.key==='Enter')abrirGrupoMenu(this)">Dia a dia</span>
-    <button class="side-btn active" onclick="mudarTab('pedidos',this)"><i class="fa-solid fa-receipt"></i> Pedidos <span class="menu-badge" id="menu-ped-badge" hidden>0</span></button>
+    <button class="side-btn active" onclick="mudarTab('inicio',this)"><i class="fa-solid fa-house"></i> Início</button>
+    <button class="side-btn" onclick="mudarTab('pedidos',this)"><i class="fa-solid fa-receipt"></i> Pedidos <span class="menu-badge" id="menu-ped-badge" hidden>0</span></button>
     <button class="side-btn" onclick="mudarTab('pdv',this)"><i class="fa-solid fa-cash-register"></i> PDV</button>
     <button class="side-btn" id="side-estoque" onclick="mudarTab('estoque',this)"><i class="fa-solid fa-boxes-stacked"></i> Estoque <span class="menu-badge" id="menu-est-badge" hidden>0</span></button>
     <button class="side-btn" onclick="mudarTab('disponivel',this)"><i class="fa-solid fa-toggle-on"></i> Ingredientes</button>
@@ -798,7 +852,43 @@
   </div>
 
   <div class="content">
-    <div id="tab-pedidos" class="tab-panel active">
+    <div id="tab-inicio" class="tab-panel active">
+      <div class="ini-topo">
+        <h2 id="ini-saudacao">Olá!</h2>
+        <p id="ini-data"></p>
+      </div>
+      <div class="ini-loja" id="ini-loja">
+        <div class="ini-loja-status">
+          <span class="ini-bolinha" aria-hidden="true"></span>
+          <div><strong id="ini-loja-titulo">Carregando…</strong><small id="ini-loja-sub"></small></div>
+        </div>
+        <div class="ini-acoes">
+          <button class="btn btn-ghost btn-sm" id="btn-pausa" onclick="alternarPausaLoja()" title="Para de receber pedidos pelo site agora (ex.: acabou o açaí) — o cardápio continua aparecendo"><i class="fa-solid fa-pause"></i> Pausar pedidos</button>
+          <button class="btn btn-ghost btn-sm" id="btn-abrir" hidden onclick="alternarAbrirAgora()" title="Começa a aceitar pedidos pelo site agora, antes do horário — só hoje"><i class="fa-solid fa-store"></i> Abrir agora</button>
+        </div>
+      </div>
+      <p class="ini-sub">Resumo de hoje</p>
+      <div class="ini-cards">
+        <div class="ini-card entrada"><i class="fa-solid fa-arrow-down"></i><span>Entrou hoje</span><strong id="ini-entrou">R$ 0,00</strong></div>
+        <div class="ini-card saida"><i class="fa-solid fa-arrow-up"></i><span>Saiu hoje</span><strong id="ini-saiu">R$ 0,00</strong></div>
+        <div class="ini-card destaque"><i class="fa-solid fa-piggy-bank"></i><span>Sobrou hoje</span><strong id="ini-sobrou">R$ 0,00</strong></div>
+      </div>
+      <p class="ini-mes" id="ini-mes"></p>
+      <p class="ini-linha" id="ini-linha"></p>
+      <a class="ini-site" href="index.html" target="_blank" rel="noopener"><i class="fa-solid fa-store"></i><span><strong>Abrir o catálogo</strong><small>Ver o site como o cliente vê</small></span><i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      <button class="ini-aviso" id="ini-estoque" hidden onclick="irPara('estoque')"></button>
+      <p class="ini-sub">Atalhos</p>
+      <div class="atalhos ini-atalhos">
+        <button class="atalho" onclick="irPara('pedidos')"><i class="fa-solid fa-bell"></i><span>Pedidos</span><b class="ini-badge" id="ini-ped-badge" hidden>0</b></button>
+        <button class="atalho" onclick="irPara('pdv')"><i class="fa-solid fa-cash-register"></i><span>Vender no balcão</span></button>
+        <button class="atalho" onclick="irPara('estoque')"><i class="fa-solid fa-boxes-stacked"></i><span>Estoque</span></button>
+        <button class="atalho" onclick="irPara('post')"><i class="fa-solid fa-camera-retro"></i><span>Post do dia</span></button>
+        <button class="atalho" onclick="irPara('caixa')"><i class="fa-solid fa-receipt"></i><span>Anotar um gasto</span></button>
+        <button class="atalho" onclick="irPara('produtos')"><i class="fa-solid fa-box"></i><span>Produtos</span></button>
+      </div>
+    </div>
+
+    <div id="tab-pedidos" class="tab-panel">
       <div class="disp-topo">
         <div>
           <h2 style="font-size:1.1rem;margin-bottom:4px">Pedidos <span class="ped-ao-vivo" title="Atualiza sozinho quando chega pedido"><i class="fa-solid fa-circle"></i> ao vivo</span></h2>
@@ -808,8 +898,6 @@
           <input type="date" id="ped-dia" onchange="assinarPedidos()" aria-label="Dia dos pedidos">
           <label class="toggle-row" title="Toca um som quando chega pedido novo"><input type="checkbox" id="ped-som" checked onchange="salvarPrefSom()"> <i class="fa-solid fa-bell"></i> Som</label>
           <button class="btn btn-ghost btn-sm" id="btn-impressora" onclick="conectarImpressora()"><i class="fa-solid fa-print"></i> Conectar impressora</button>
-          <button class="btn btn-ghost btn-sm" id="btn-abrir" hidden onclick="alternarAbrirAgora()" title="Começa a aceitar pedidos pelo site agora, antes do horário — só hoje"><i class="fa-solid fa-store"></i> Abrir agora</button>
-          <button class="btn btn-ghost btn-sm" id="btn-pausa" onclick="alternarPausaLoja()" title="Para de receber pedidos pelo site agora (ex.: acabou o açaí) — o cardápio continua aparecendo"><i class="fa-solid fa-pause"></i> Pausar pedidos</button>
           <button class="btn btn-primary btn-sm" onclick="abrirNovoPedido()" title="Pedido que chegou pelo WhatsApp, telefone ou no balcão"><i class="fa-solid fa-plus"></i> Novo pedido</button>
         </div>
       </div>
@@ -832,6 +920,7 @@
       </div>
       <p class="mais-grupo">Dinheiro</p>
       <div class="atalhos">
+        <button class="atalho" onclick="irPara('painel')"><i class="fa-solid fa-gauge-high"></i><span>Painel do mês</span></button>
         <button class="atalho" onclick="irPara('caixa')"><i class="fa-solid fa-wallet"></i><span>Entradas e saídas</span></button>
         <button class="atalho" onclick="irPara('relatorio')"><i class="fa-solid fa-chart-column"></i><span>Relatório</span></button>
       </div>
@@ -4162,12 +4251,108 @@ async function npSalvar() {
   }
 }
 
+// ── INÍCIO: resumo do dia + situação da loja ───────────────────────────
+let _iniPedidosHoje = [], _iniMes = null, _iniMesLendo = false;
+const _isoLocal = (d) => { const x = d instanceof Date ? d : (d && d.toDate ? d.toDate() : new Date(d)); return `${x.getFullYear()}-${String(x.getMonth() + 1).padStart(2, "0")}-${String(x.getDate()).padStart(2, "0")}`; };
+// Mês atual para o Início: usa o mesmo mês guardado do Painel (não lê o banco de novo se ainda vale)
+// Economia de leituras: o mês é relido no máximo a cada 30 min (os números de HOJE vêm ao vivo
+// dos pedidos e do balcão). Se o mês já está guardado e válido (Painel aberto antes), usa ele.
+let _iniMesT = 0;
+async function carregarMesInicio() {
+  if (_iniMesLendo) return;
+  const mes = mesAtualStr(), guardado = _cacheMes[mes];
+  if (_iniMes && _iniMes.mes === mes && Date.now() - _iniMesT < 30 * 60 * 1000 && !guardado) return;
+  _iniMesLendo = true;
+  try {
+    const r = await (guardado ? guardado.p : carregarCaixaMes(mes));
+    _iniMes = { P: calcularPainel(r), mes, hora: new Date().toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }) };
+    _iniMesT = Date.now();
+  }
+  catch (e) { console.warn("Início (mês):", e); }
+  finally { _iniMesLendo = false; }
+  renderInicio();
+}
+function _statusLojaAgora() {
+  if (_pausaAtiva()) return { cls: "pausada", t: _cfgLoja.pausaMotivo === "encerrou" ? "Encerrado por hoje" : "Pedidos pausados", s: "O site mostra o cardápio, mas não aceita pedidos." };
+  if (_abertoAgoraAtivo()) return { cls: "aberta", t: "Aberta (antes do horário)", s: "Aceitando pedidos pelo site, só hoje." };
+  if (!_cfgLoja.horarioAtivo || !Array.isArray(_cfgLoja.horarios) || _cfgLoja.horarios.length !== 7) return { cls: "aberta", t: "Aberta", s: "Sem horário configurado: aceita pedidos a qualquer hora." };
+  const { d, m } = _diaMinSP(new Date());
+  const ontem = _cfgLoja.horarios[(d + 6) % 7] || {}, ao = _minHor(ontem.abre), fo = _minHor(ontem.fecha);
+  if (ontem.aberto && ao !== null && fo !== null && fo <= ao && m < fo) return { cls: "aberta", t: "Aberta agora", s: `Aceitando pedidos até ${_hBonita(fo)}.` };
+  const h = _cfgLoja.horarios[d] || {}, a = _minHor(h.abre); let f = _minHor(h.fecha);
+  if (h.aberto && a !== null && f !== null) {
+    if (f <= a) f += 1440; // fecha depois da meia-noite
+    if (m >= a && m < f) return { cls: "aberta", t: "Aberta agora", s: `Aceitando pedidos até ${_hBonita(f)}.` };
+    if (m < a) return { cls: "fechada", t: "Fechada agora", s: `Abre hoje às ${_hBonita(a)}.` };
+  }
+  return { cls: "fechada", t: "Fechada agora", s: h.aberto === false ? "Hoje a loja não abre." : "O horário de hoje já terminou." };
+}
+function renderInicio() {
+  const el = document.getElementById("tab-inicio");
+  if (!el) return;
+  const hr = Number(new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", hour: "numeric", hourCycle: "h23" }).format(new Date()));
+  document.getElementById("ini-saudacao").textContent = `${hr < 12 ? "Bom dia" : hr < 18 ? "Boa tarde" : "Boa noite"}! 👋`;
+  const dataTxt = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", timeZone: "America/Sao_Paulo" });
+  document.getElementById("ini-data").textContent = dataTxt.charAt(0).toUpperCase() + dataTxt.slice(1);
+  // Situação da loja
+  if (_cfgLoja && Object.keys(_cfgLoja).length) {
+    const st = _statusLojaAgora();
+    const box = document.getElementById("ini-loja");
+    box.className = "ini-loja " + st.cls;
+    document.getElementById("ini-loja-titulo").textContent = st.t;
+    document.getElementById("ini-loja-sub").textContent = st.s;
+  }
+  // Pedidos de hoje (a aba Pedidos pode estar mostrando outro dia: guarda os de hoje)
+  if (document.getElementById("ped-dia").value === _hojeISO()) _iniPedidosHoje = _pedidos;
+  const validos = _iniPedidosHoje.filter(p => _etapaDe(p) !== "cancelado");
+  const totPed = validos.reduce((s, p) => s + Number(p.total || 0), 0);
+  const pagosHoje = validos.filter(p => p.pago).reduce((s, p) => s + Number(p.total || 0), 0);
+  const totPdv = (typeof vendasHoje !== "undefined" ? vendasHoje : []).reduce((s, v) => s + Number(v.total || 0), 0);
+  // Lançamentos à mão de hoje (Entradas e saídas), do mês guardado no painel
+  const hojeStr = _hojeISO();
+  const manHoje = (_iniMes ? _iniMes.P.lanc : []).filter(l => l.origem === "manual" && l.data && _isoLocal(l.data) === hojeStr);
+  const entManual = manHoje.filter(l => l.tipo === "entrada").reduce((s, l) => s + l.valor, 0);
+  const saiu = manHoje.filter(l => l.tipo === "saida").reduce((s, l) => s + l.valor, 0);
+  // Igual ao caixa: entra o que foi PAGO (pedidos pagos + balcão + entradas à mão)
+  const entrou = pagosHoje + totPdv + entManual;
+  document.getElementById("ini-entrou").textContent = _brl(entrou);
+  document.getElementById("ini-saiu").textContent = _brl(saiu);
+  document.getElementById("ini-sobrou").textContent = _brl(entrou - saiu);
+  // Mês: vendeu, gastou e sobrou (mesma conta do Painel do mês)
+  const mesEl = document.getElementById("ini-mes");
+  if (_iniMes) {
+    const P = _iniMes.P;
+    mesEl.innerHTML = `<i class="fa-regular fa-calendar"></i> Neste mês: vendeu <strong style="color:var(--green)">${_brl(P.vendas)}</strong> · gastou <strong style="color:var(--red)">${_brl(P.despesas)}</strong> · sobrou <strong>${_brl(P.lucroLiquido)}</strong> <small style="color:var(--muted)">(atualizado às ${_iniMes.hora})</small>`;
+  } else mesEl.textContent = "Neste mês: carregando…";
+  // Pedidos do dia (contagem e o que falta receber)
+  const abertos = validos.filter(p => ["recebido", "preparo", "saiu"].includes(_etapaDe(p))).length;
+  document.getElementById("ini-linha").innerHTML = validos.length
+    ? `<i class="fa-solid fa-receipt"></i> ${validos.length} pedido${validos.length === 1 ? "" : "s"} hoje${abertos ? ` · <strong>${abertos} em aberto</strong>` : ""}${totPed - pagosHoje > 0.004 ? ` · a receber ${_brl(totPed - pagosHoje)}` : ""}`
+    : "Nenhum pedido hoje ainda. Os números aparecem aqui sozinhos.";
+  // Estoque em falta
+  const est = typeof _estoque !== "undefined" ? _estoque : [];
+  const zer = est.filter(_estZerado).length, bai = est.filter(_estBaixo).length;
+  const av = document.getElementById("ini-estoque");
+  av.hidden = !(zer || bai);
+  if (zer || bai) av.innerHTML = `<i class="fa-solid fa-triangle-exclamation" style="color:var(--gold)"></i> Estoque: ${zer ? `<strong>${zer} em falta</strong>` : ""}${zer && bai ? " e " : ""}${bai ? `${bai} acabando` : ""} — toque para ver`;
+}
+// O Início acompanha sozinho: pedidos, vendas do balcão, estoque e abrir/pausar
+["renderPedidos", "renderVendasHoje", "renderEstoque", "atualizarBotaoPausa"].forEach((n) => {
+  const orig = window[n];
+  if (typeof orig !== "function") return;
+  window[n] = function (...a) { const r = orig.apply(this, a); try { renderInicio(); } catch (e) { /* Início ainda montando */ } return r; };
+});
+_espelharBadge("menu-ped-badge", "ini-ped-badge");
+setInterval(() => { if (document.getElementById("tab-inicio")?.classList.contains("active")) { renderInicio(); carregarMesInicio(); } }, 60000);
+
 // ── INIT ──────────────────────────────────────────────────────────────────
 async function inicializar() {
   try { document.getElementById("ped-som").checked = localStorage.getItem("admin:somPedidos") !== "0"; } catch (e) {}
   assinarPedidos();
   await Promise.all([carregarCategorias(), carregarProdutos(), carregarCupons(), carregarConfiguracoes(), carregarVendasHoje()]);
   assinarEstoque();
+  renderInicio();
+  carregarMesInicio();
 }
 
 // ── TABS ──────────────────────────────────────────────────────────────────
@@ -4179,7 +4364,7 @@ function abrirGrupoMenu(titulo) {
 }
 
 // Abre uma aba pelo nome (usado pelo menu de baixo do celular e pela página "Mais")
-const BN_ABAS = ["pedidos", "pdv", "estoque", "painel"];
+const BN_ABAS = ["inicio", "pedidos", "pdv", "estoque"];
 function irPara(tab) {
   if (tab === "mais") {
     document.querySelectorAll(".side-btn").forEach(b => b.classList.remove("active"));
@@ -4213,6 +4398,7 @@ function mudarTab(tab, btn) {
   document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
   btn.classList.add("active");
   document.getElementById("tab-" + tab).classList.add("active");
+  if (tab === "inicio") { renderInicio(); carregarMesInicio(); }
   if (tab === "pdv") renderPdvGrid();
   if (tab === "disponivel") renderDisponivel();
   if (tab === "post") renderPostDia();
@@ -4633,7 +4819,7 @@ function mostrarTabela(lista) {
         const min = Math.min(...precos), max = Math.max(...precos);
         return min === max ? `R$ ${min.toFixed(2).replace('.',',')}` : `R$ ${min.toFixed(2).replace('.',',')} – ${max.toFixed(2).replace('.',',')}`;
       })()}</td>
-      <td>${p.ativo !== false ? '<span class="badge badge-ativo">Ativo</span>' : '<span class="badge badge-inativo">Inativo</span>'}${_seloDoProduto(p) ? ` <span class="badge badge-destaque">★ ${{ promocao: "Promoção", novidade: "Novidade", maisPedido: "Mais pedido", kids: "Kids" }[_seloDoProduto(p)] || "Destaque"}${_seloDoProduto(p) === "novidade" && p.seloAte ? " até " + p.seloAte.split("-").reverse().join("/") : ""}</span>` : ''}${p.promoAte ? (new Date(p.promoAte + "T23:59:59") < new Date() ? ` <span class="badge badge-inativo">Promoção encerrada (${p.promoAte.split("-").reverse().join("/")})</span>` : ` <span style="font-size:.72rem;color:var(--muted)">Promo até ${p.promoAte.split("-").reverse().join("/")}</span>`) : ''}${p.disponibilidade === 'encomenda' ? ' <span class="badge" style="background:#2a2205;color:var(--blue)">Sob encomenda</span>' : ''}${(p.estoque !== undefined && p.estoque !== null && Number(p.estoque) <= 0) ? ' <span class="badge badge-inativo"><i class="fa-solid fa-triangle-exclamation"></i> Esgotado</span>' : ''}${(p.estoque !== undefined && p.estoque !== null && Number(p.estoque) > 0) ? ` <span style="font-size:.72rem;color:var(--muted)">Estoque: ${p.estoque}</span>` : ''}</td>
+      <td>${p.ativo !== false ? '<span class="badge badge-ativo">Ativo</span>' : '<span class="badge badge-inativo">Inativo</span>'}${_seloDoProduto(p) ? ` <span class="badge badge-destaque">★ ${{ promocao: "Promoção", novidade: "Novidade", maisPedido: "Mais pedido", kids: "Kids" }[_seloDoProduto(p)] || "Destaque"}${_seloDoProduto(p) === "novidade" && p.seloAte ? " até " + p.seloAte.split("-").reverse().join("/") : ""}</span>` : ''}${p.promoAte ? (new Date(p.promoAte + "T23:59:59") < new Date() ? ` <span class="badge badge-inativo">Promoção encerrada (${p.promoAte.split("-").reverse().join("/")})</span>` : ` <span style="font-size:.72rem;color:var(--muted)">Promo até ${p.promoAte.split("-").reverse().join("/")}</span>`) : ''}${p.disponibilidade === 'encomenda' ? ' <span class="badge" style="background:#2b1c3d;color:var(--blue)">Sob encomenda</span>' : ''}${(p.estoque !== undefined && p.estoque !== null && Number(p.estoque) <= 0) ? ' <span class="badge badge-inativo"><i class="fa-solid fa-triangle-exclamation"></i> Esgotado</span>' : ''}${(p.estoque !== undefined && p.estoque !== null && Number(p.estoque) > 0) ? ` <span style="font-size:.72rem;color:var(--muted)">Estoque: ${p.estoque}</span>` : ''}</td>
       <td><div class="actions-cell">
         <button class="btn btn-ghost btn-sm" title="Editar" onclick="abrirModalEditar('${p.docId}')"><i class="fa-solid fa-pen"></i></button>
         <button class="btn btn-ghost btn-sm" title="Duplicar" onclick="duplicarProduto('${p.docId}')"><i class="fa-solid fa-copy"></i></button>

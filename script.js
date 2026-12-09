@@ -1299,12 +1299,25 @@ document.addEventListener("DOMContentLoaded", async () => {
             <button class="category-chip${(categoriaAtiva || "all") === id ? " active" : ""}" type="button" data-category="${id}">
                 ${icone ? `<i class="fa-solid ${icone}" aria-hidden="true"></i>` : ""}${nome}
             </button>`;
+        // Guarda onde a barra estava rolada (ela é redesenhada a cada clique)
+        const rolagemAntes = heading.querySelector(".category-chips")?.scrollLeft || 0;
         heading.innerHTML = `<div class="category-chips" role="tablist" aria-label="Filtrar por categoria">
             ${chip("all", "Todos", "fa-border-all")}
             ${virtuais.map((v) => chip(v.id, v.nome, v.icone)).join("")}
             ${comProduto.filter((c) => !(virtuais.length && ["promocoes", "novidades"].includes(c.id))).map((c) => chip(c.id, c.nome, c.icone)).join("")}
         </div>`;
         heading.hidden = false;
+        // Filtro escolhido fica visível e centralizado (no celular a barra não volta pro começo
+        // nem deixa o nome cortado pela metade)
+        const barra = heading.querySelector(".category-chips");
+        const ativo = barra && barra.querySelector(".category-chip.active");
+        if (barra) {
+            barra.scrollLeft = rolagemAntes;
+            if (ativo) {
+                const alvo = ativo.offsetLeft - barra.offsetLeft - (barra.clientWidth - ativo.offsetWidth) / 2;
+                requestAnimationFrame(() => barra.scrollTo({ left: Math.max(0, alvo), behavior: "smooth" }));
+            }
+        }
     };
 
     const cardDoProduto = (p) => {
