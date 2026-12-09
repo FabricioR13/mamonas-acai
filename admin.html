@@ -2199,6 +2199,7 @@
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="atualizacoes-banco.js?v=20261209a"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js" onerror="console.warn('Cropper.js não carregou — o recorte manual fica indisponível e o sistema usa o recorte automático central como alternativa.')"></script>
 
@@ -2311,6 +2312,8 @@ auth.onAuthStateChanged(async user => {
     document.getElementById("login-screen").style.display = "none";
     document.documentElement.classList.remove("tela-login");
     document.getElementById("app").style.display = "block";
+    // Mudanças do cardápio enviadas pela TF junto com o código (rodam uma vez só; ver atualizacoes-banco.js)
+    if (typeof aplicarAtualizacoesBanco === "function") await aplicarAtualizacoesBanco(db);
     inicializar();
   } else {
     document.getElementById("login-screen").style.display = "flex";
