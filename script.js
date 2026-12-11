@@ -2065,7 +2065,8 @@ document.addEventListener("DOMContentLoaded", async () => {
         // "Abrir agora" (painel): hoje aceita desde já, até o fechamento normal — mesmo em dia de folga
         const abertoAgora = !!configLoja.abertoAgoraDia && configLoja.abertoAgoraDia === hojeEmSaoPaulo().iso;
         const hoje = dia(d) || (abertoAgora ? dia(d, true) : null), ontem = dia(d - 1);
-        if (abertoAgora && hoje && hoje.f > hoje.a && m < hoje.a) return { aberta: true };
+        // (vale também quando o dia fecha depois da meia-noite, ex.: 18:00 às 00:00)
+        if (abertoAgora && hoje && m < hoje.a) return { aberta: true };
         if (hoje && (hoje.f > hoje.a ? m >= hoje.a && m < hoje.f : m >= hoje.a)) {
             // Intervalo do dia (ex.: fecha das 17h às 18h)
             if (hoje.pi !== null && hoje.pf !== null && hoje.pf > hoje.pi && m >= hoje.pi && m < hoje.pf)

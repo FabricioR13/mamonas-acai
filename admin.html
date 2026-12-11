@@ -7096,7 +7096,9 @@ function _podeAbrirAgora() {
   if (!_cfgLoja.horarioAtivo || !Array.isArray(_cfgLoja.horarios) || _cfgLoja.horarios.length !== 7) return false;
   const { d, m } = _diaMinSP(new Date());
   const h = _cfgLoja.horarios[d] || {}, a = _minHor(h.abre), f = _minHor(h.fecha);
-  if (a === null || f === null || f <= a) return false;
+  if (a === null || f === null) return false;
+  // Fecha depois da meia-noite (ex.: 18:00 às 00:00): antes de abrir, sempre pode abrir mais cedo
+  if (f <= a) return !h.aberto || m < a;
   return m < f && (!h.aberto || m < a);
 }
 function atualizarBotaoAbrir() {
