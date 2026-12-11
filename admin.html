@@ -3449,7 +3449,12 @@ function assinarEstoque() {
     sincronizarEsgotados();
     sincronizarIngredientesPeloEstoque();
     if (typeof renderPostDia === "function" && document.getElementById("tab-post")?.classList.contains("active")) renderPostDia();
-  }, e => console.warn("estoque:", e.message));
+  }, e => {
+    // Caiu a conexão: o estoque na tela continua o mesmo e o aviso automático religa em 30 s
+    console.warn("estoque:", e.message);
+    clearTimeout(_novaTentativa.estoque);
+    _novaTentativa.estoque = setTimeout(assinarEstoque, 30000);
+  });
 }
 
 // Primeira vez: a polpa de açaí (em kg, g, litro ou ml) sem nada ligado passa a baixar pelos ml vendidos
@@ -4779,7 +4784,12 @@ async function carregarProdutos() {
     if (document.getElementById("tab-disponivel")?.classList.contains("active")) renderDisponivel();
     atualizarStats(); filtrar(); popularSelectCategorias(); renderPdvGrid(); atualizarAvisoKids();
     if (_estoque.length) { renderEstoque(); sincronizarEsgotados(); }
-  } catch(e) { toast("Erro ao carregar produtos: " + e.message, "err"); }
+  } catch(e) {
+    // Sem conexão / limite do dia: mantém a lista que já estava na tela e tenta de novo sozinho
+    toast("Sem conexão com os produtos agora. Tentando de novo em 30 segundos…", "err");
+    clearTimeout(_novaTentativa.produtos);
+    _novaTentativa.produtos = setTimeout(carregarProdutos, 30000);
+  }
 }
 
 function atualizarStats() {

@@ -152,12 +152,14 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     // --- CARREGAR PRODUTOS DO FIREBASE ---
     let produtos = [];
+    let _falhouCarregar = false;   // sem internet / limite do dia e sem cardápio guardado no celular
     try {
         produtos = _cardapioGuardado
             ? _cardapioGuardado.produtos.map((p) => ({ ...p }))
             : (await _buscaProdutos).docs.map(d => ({ ...d.data() }));
     } catch (e) {
         console.error("Erro ao carregar produtos do Firebase:", e);
+        _falhouCarregar = true;
     }
 
     // --- CARREGAR CUPONS DO FIREBASE ---
@@ -564,8 +566,10 @@ document.addEventListener("DOMContentLoaded", async () => {
                 isFieldValid = digitos === 0 || digitos === 8;
             }
             // Celular: DDD + 9 dígitos = 11 números, nem mais nem menos
+            // e o 3º número é 9 (celular, porque o pedido segue pelo WhatsApp)
             if (id.includes("telefone") && isFieldValid) {
-                isFieldValid = el.value.replace(/\D/g, "").length === 11;
+                const d = el.value.replace(/\D/g, "");
+                isFieldValid = d.length === 11 && d[2] === "9";
             }
 
             if (id.includes("nome") && isFieldValid) {
@@ -1467,6 +1471,17 @@ document.addEventListener("DOMContentLoaded", async () => {
             return irmao ? irmao.categoria : p.categoria;
         };
 
+        if (produtosFiltrados.length === 0 && _falhouCarregar && !produtos.length) {
+            // Nunca mostrar "nenhum produto" quando o problema é a conexão
+            container.innerHTML = `
+                <div class="cardapio-sem-conexao" style="grid-column: 1 / -1; text-align: center; padding: 3rem 1.5rem; color: #666;">
+                    <i class="fa-solid fa-wifi" style="font-size: 2.6rem; margin-bottom: 1rem; color: var(--primary-color);"></i>
+                    <p style="font-size: 1.15rem; font-weight: 700; color: #333;">Não conseguimos carregar o cardápio agora</p>
+                    <p style="margin: .4rem 0 1.2rem;">Confira a sua internet e tente de novo.</p>
+                    <button type="button" onclick="location.reload()" style="padding: .8rem 1.6rem; border: none; border-radius: 999px; background: var(--primary-color); color: #fff; font-weight: 700; font-size: 1rem; cursor: pointer;">Tentar de novo</button>
+                </div>`;
+            return;
+        }
         if (produtosFiltrados.length === 0) {
             container.innerHTML = `
                 <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: #999;">
@@ -2325,12 +2340,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     // Celular: só números, no máximo 11 (DDD + 9 dígitos), formatado como (51) 99999-9999
     const telefoneInput = document.getElementById("identificacao-telefone");
     telefoneInput.addEventListener("input", () => {
-        const d = telefoneInput.value.replace(/\D/g, "").slice(0, 11);
+        let d = telefoneInput.value.replace(/\D/g, "");
+        // Colou com +55 (ou 0 da operadora na frente): tira e fica só DDD + número
+        if (d.length > 11 && d.startsWith("55")) d = d.slice(2);
+        if (d.length > 11 && d.startsWith("0")) d = d.replace(/^0+/, "");
+        d = d.slice(0, 11);
         let v = d;
         if (d.length > 2) v = `(${d.slice(0, 2)}) ${d.slice(2)}`;
         if (d.length > 7) v = `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
         telefoneInput.value = v;
-        if (d.length === 11) telefoneInput.classList.remove("error");
+        if (d.length === 11 && d[2] === "9") telefoneInput.classList.remove("error");
     });
 
     // CEP: só números, formatado como 00000-000. Com os 8 dígitos, busca rua e bairro
