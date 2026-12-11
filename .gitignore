@@ -13,3 +13,8 @@ atualizar-acai.html
 
 atualizar-fotos.html
 /Fotos/
+
+# não usamos npm: esse arquivo faz a Cloudflare tentar instalar pacotes e falhar
+package-lock.json
+package.json
+node_modules/
