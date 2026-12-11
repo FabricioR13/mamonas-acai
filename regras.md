@@ -123,7 +123,7 @@ service cloud.firestore {
 
 ## Lista de acesso ao painel (admins)
 
-Hoje têm acesso: **tf.solutions@outlook.com.br** (suporte TF Solutions) e o e-mail da dona da loja.
+Hoje têm acesso: **tfsolutions@outlook.com** (suporte TF Solutions) e o e-mail da dona da loja.
 
 **Liberar alguém** (no Console do Firebase):
 1. **Authentication → Usuários → Adicionar usuário**: e-mail e uma senha provisória (a pessoa troca depois em "Esqueci minha senha").
